@@ -3,11 +3,11 @@
 import { TabHeader } from "@/components/admin/ui";
 
 const base = [
-  { name: "Blanco", hex: "#FFFFFF", token: "--white", cls: "bg-white text-black", uses: "Fondos de tarjetas, texto sobre azul y negro." },
-  { name: "Negro", hex: "#000000", token: "--black", cls: "bg-black text-white", uses: "Texto, barra de navegación, pie de página y franjas." },
+  { name: "Blanco", hex: "#FFFFFF", token: "--white", cls: "bg-white text-black", uses: "Fondos de tarjetas, barra superior y pie de página por defecto, y texto sobre azul o negro." },
+  { name: "Negro", hex: "#000000", token: "--black", cls: "bg-black text-white", uses: "Texto, franja superior de avisos y detalles. También la barra superior y el pie si se configuran en negro." },
 ];
 const blues = [
-  { name: "Azul oscuro", hex: "#1E3A8A", token: "--blue-dark", cls: "bg-brand-dark text-white", uses: "Botones, íconos, cajas de íconos, franja superior y botón de sumar." },
+  { name: "Azul oscuro", hex: "#1E3A8A", token: "--blue-dark", cls: "bg-brand-dark text-white", uses: "Botones, íconos, cajas de íconos y botón de sumar." },
   { name: "Azul medio", hex: "#1D4ED8", token: "--blue-mid", cls: "bg-brand-mid text-white", uses: "Acentos, estados al pasar el cursor y tonos alternos del carrusel." },
   { name: "Azul claro", hex: "#BAE6FD", token: "--blue-light", cls: "bg-brand-light text-black", uses: "Contador de cantidad, resaltados y degradado de la portada." },
 ];
@@ -49,6 +49,10 @@ export function BrandTab() {
       <TabHeader title="Guía de marca" />
       <p className="max-w-prose text-muted">
         Dos colores base (blanco y negro) y tres azules de detalle. Todo lo demás se obtiene mezclando o dando transparencia a estos cinco; no se agregan colores nuevos.
+      </p>
+
+      <p className="mt-2 max-w-prose text-muted">
+        La barra de navegación superior y el pie de página son blancos con texto negro por defecto. Se cambian en <code>src/data/theme.ts</code> con <code>&quot;black&quot;</code>, <code>&quot;white&quot;</code> o cualquier color hexadecimal; el color del texto se elige solo para que siempre contraste.
       </p>
 
       <Section title="Colores base">

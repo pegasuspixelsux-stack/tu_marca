@@ -11,7 +11,7 @@ export function FooterBottom() {
   const { name } = useBrand();
   const link = "inline-flex min-h-11 items-center hover:underline";
   return (
-    <div className={`border-t border-white/20 px-4 pt-5 text-sm text-white ${count > 0 ? "pb-[calc(var(--tabbar)+6rem)] md:pb-32" : "pb-[calc(var(--tabbar)+2rem)] md:pb-8"}`}>
+    <div className={`border-t border-current/20 px-4 pt-5 text-sm text-inherit ${count > 0 ? "pb-[calc(var(--tabbar)+6rem)] md:pb-32" : "pb-[calc(var(--tabbar)+2rem)] md:pb-8"}`}>
       {/* Copyright a la izquierda y enlaces legales a la derecha; en móvil se apilan centrados. */}
       <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-x-8 gap-y-3 text-center md:flex-row md:justify-between md:text-left">
         <p className="py-2">© 2026 {name}. Sitio de demostración con datos ficticios.</p>

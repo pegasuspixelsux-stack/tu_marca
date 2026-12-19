@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/ProductCard";
 
 const INTERVAL = 5000;
 
-/** Carrusel de productos: 6 y media columnas visibles en escritorio. Solo avanza solo si `auto`. */
+/** Carrusel de productos: 2,5 columnas en móvil, 3,5 en tablet, 4,5, 5,5 y 6,5 al crecer la pantalla. Solo avanza solo si `auto`. */
 export function ProductScroller({ id, title, items, auto = false, flat = false }: { id: string; title: string; items: Product[]; auto?: boolean; flat?: boolean }) {
   const track = useRef<HTMLUListElement>(null);
   const [held, setHeld] = useState(false);
@@ -54,7 +54,7 @@ export function ProductScroller({ id, title, items, auto = false, flat = false }
       </div>
       <ul
         ref={track}
-        className={`no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto [&>li]:w-[calc((100%-24px)/2.5)] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[calc((100%-36px)/3.5)] lg:[&>li]:w-[calc((100%-72px)/6.5)] ${flat ? "[&>li]:shadow-none" : ""}`}
+        className={`no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto [&>li]:w-[calc((100%-24px)/2.5)] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[calc((100%-36px)/3.5)] tl:[&>li]:w-[calc((100%-48px)/4.5)] lg:[&>li]:w-[calc((100%-60px)/5.5)] lp:[&>li]:w-[calc((100%-72px)/6.5)] ${flat ? "[&>li]:shadow-none" : ""}`}
       >
         {items.map((p) => (
           <ProductCard key={p.id} product={p} view="grid" hideArrow />

@@ -41,7 +41,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
   };
 
   return (
-    <header data-scrolled={scrolled} data-home={home} className="topbar sticky top-0 z-30 border-t border-white/25">
+    <header data-scrolled={scrolled} data-home={home} className="topbar sticky top-0 z-30 border-y border-current/15">
       <div className={`mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-2 px-4 ${dashboard ? "md:grid md:grid-cols-[1fr_auto_1fr]" : ""}`}>
         <div className={dashboard ? "flex items-center md:min-w-0" : ""}>
           <div className={dashboard ? "md:hidden" : ""}><Logo compact text="Tu marca" /></div>
@@ -117,7 +117,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
           </button>
         </div>
       </Modal>
-      <div className="border-t border-white/20 bg-black text-white">
+      <div className="border-t border-current/20">
       <nav aria-label="Categorías" className="no-scrollbar mx-auto flex h-[45px] max-w-[1440px] items-center gap-1 overflow-x-auto px-4 pb-[5px]">
         {["Todos", ...categories].map((c) => (
           <button
@@ -125,7 +125,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
             type="button"
             aria-pressed={chosen === c}
             onClick={() => pick(c)}
-            className="press h-full shrink-0 px-3 text-sm font-medium whitespace-nowrap text-white/70 underline-offset-[10px] hover:text-white aria-pressed:font-bold aria-pressed:text-white aria-pressed:underline aria-pressed:decoration-white aria-pressed:decoration-2"
+            className="press h-full shrink-0 px-3 text-sm font-medium whitespace-nowrap text-current/70 underline-offset-[10px] hover:text-current aria-pressed:font-bold aria-pressed:text-current aria-pressed:underline aria-pressed:decoration-current aria-pressed:decoration-2"
           >
             {c}
           </button>

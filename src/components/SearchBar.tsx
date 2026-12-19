@@ -51,7 +51,7 @@ export function SearchBar({ value, onChange, className = "", focusOnMount = fals
         aria-label="Buscar productos por nombre o categoría"
         placeholder="Buscar productos o categorías"
         enterKeyHint="search"
-        className="h-11 w-full rounded-2xl bg-white text-black pr-12 pl-12 text-base placeholder:text-muted"
+        className="h-11 w-full rounded-2xl bg-white text-black ring-1 ring-black/15 pr-12 pl-12 text-base placeholder:text-muted"
       />
       {value && (
         <button

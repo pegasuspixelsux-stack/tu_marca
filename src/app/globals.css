@@ -59,6 +59,23 @@
   --font-display: var(--font-title);
 }
 
+/* Esquinas: 8 px en todo el sitio. */
+@theme {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.5rem;
+}
+
+/* Puntos de quiebre. Entre tablet (md, 768) y escritorio (xl, 1280) hay tres: tl, lg y lp.
+   base < sm 640 < md 768 tablet < tl 896 tablet grande < lg 1024 laptop chica < lp 1152 laptop < xl 1280 escritorio < 2xl 1536 */
+@theme {
+  --breakpoint-tl: 56rem;
+  --breakpoint-lp: 72rem;
+}
+
 @theme {
   --text-xs--line-height: 1.5;
   --text-sm--line-height: 1.5;
@@ -212,20 +229,20 @@ button {
 }
 
 
-/* ── Barra superior: negra con texto blanco ── */
+/* ── Barra superior: colores en src/data/theme.ts ── */
 .topbar {
-  color: #fff;
-  background: #000;
+  color: var(--nav-fg);
+  background: var(--nav-bg);
 }
 .topbar[data-scrolled="true"] {
   box-shadow: 0 2px 12px var(--shade-08);
 }
 .topbar :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--nav-fg);
 }
 .topbar [data-testid="cart-count"] {
-  background: #fff;
-  color: #000;
+  background: var(--nav-fg);
+  color: var(--nav-bg);
 }
 /* El buscador móvil queda fijo bajo la barra con el mismo amarillo. */
 .search-dock {

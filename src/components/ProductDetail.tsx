@@ -175,7 +175,7 @@ function Detail({ product }: { product: Product }) {
       {bought.length > 0 && (
         <section aria-label="Comprados junto con este" className="mt-8">
           <h2 className="mb-3 text-xl">Comprados junto con este</h2>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 tl:grid-cols-4 lg:grid-cols-5 lp:grid-cols-6 tl:max-lg:[&>li:nth-child(n+5)]:hidden lg:max-lp:[&>li:nth-child(n+6)]:hidden">
             {bought.map((p) => <ProductCard key={p.id} product={p} view="grid" />)}
           </ul>
         </section>

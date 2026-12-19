@@ -11,7 +11,7 @@ import type { Filter } from "@/components/Storefront";
 
 const PAGE_SIZES = [24, 48, 72, 96];
 
-const gridClass = "grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
+const gridClass = "grid-cols-2 md:grid-cols-3 tl:grid-cols-4 lg:grid-cols-5 lp:grid-cols-6";
 
 export function Catalog({ query, category, onReset }: { query: string; category: Filter; onReset: () => void }) {
   const { products } = useCatalog();

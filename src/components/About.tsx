@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function About() {
   return (
-    <section id="nosotros" aria-labelledby="nosotros-titulo" className="max-md:mt-2 md:mt-32 grid grid-cols-1 gap-8 md:mx-auto md:max-w-[1200px] md:grid-cols-2 md:items-center">
+    <section id="nosotros" aria-labelledby="nosotros-titulo" className="max-md:mt-2 md:mt-20 lg:mt-28 grid grid-cols-1 gap-8 md:mx-auto md:max-w-[1200px] md:grid-cols-2 md:items-center">
       <div className="max-w-prose space-y-3">
         <h2 id="nosotros-titulo" className="font-bold uppercase tracking-tight text-lg max-md:hidden">Sobre Nosotros</h2>
         <p>Empezamos como un almacén de esquina. Crecimos sin dejar de saludar por el nombre a quien entra.</p>

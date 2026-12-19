@@ -53,12 +53,12 @@ function BarSpacer() {
   return <div aria-hidden className={count > 0 ? "h-[calc(var(--tabbar)+5rem)] md:h-24" : "h-[var(--tabbar)] md:h-0"} />;
 }
 
-/** Franja azul oscuro sobre el encabezado: solo en la portada, con el aviso de envío gratis y el horario de entrega. */
+/** Franja negra sobre el encabezado: solo en la portada, con el aviso de envío gratis y el horario de entrega. */
 function TopBar() {
   const { deliveryFee, freeDeliveryFrom } = useCharges();
   if (usePathname() !== "/") return null;
   return (
-    <p className="flex min-h-[27px] items-center justify-center bg-brand-dark px-4 text-center text-xs font-medium text-white">
+    <p className="flex min-h-[27px] items-center justify-center bg-black px-4 text-center text-xs font-medium text-white">
       {deliveryFee > 0 && freeDeliveryFrom > 0 ? <>Envío gratis en compras desde {money(freeDeliveryFrom)}</> : <>Envío a domicilio</>}
       <span aria-hidden className="mx-2 opacity-60">·</span>
       Entregas de 6:00 a 12:00 h
