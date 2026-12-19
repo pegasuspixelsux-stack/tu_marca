@@ -60,8 +60,8 @@ function TopBar() {
   return (
     <p className="flex min-h-[27px] items-center justify-center bg-black px-4 text-center text-xs font-medium text-white">
       {deliveryFee > 0 && freeDeliveryFrom > 0 ? <>Envío gratis en compras desde {money(freeDeliveryFrom)}</> : <>Envío a domicilio</>}
-      <span aria-hidden className="mx-2 opacity-60">·</span>
-      Entregas de 6:00 a 12:00 h
+      <span aria-hidden className="mx-2 opacity-60 max-md:hidden">·</span>
+      <span className="max-md:hidden">Entregas de 6:00 a 12:00 h</span>
     </p>
   );
 }
