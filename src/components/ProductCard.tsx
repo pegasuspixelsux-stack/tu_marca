@@ -110,7 +110,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
               </div>
             )}
             {toCatalog ? (
-              <span className="grid h-10 place-items-center rounded-lg bg-brand-light text-sm font-semibold">Pedir en el catálogo</span>
+              <span className="grid h-10 place-items-center rounded-lg bg-brand-light text-sm font-semibold">Ver más</span>
             ) : product.inStock ? (
               <div className={`relative z-10 flex items-center justify-between gap-1 rounded-lg bg-brand-light p-0.5 ${list ? "w-36" : ""}`}>
                 <button type="button" onClick={() => setQuantity(product.id, quantity - 1)} disabled={quantity === 0} aria-label={`Quitar uno de ${product.name} del pedido`} className="press grid size-9 shrink-0 place-items-center rounded-lg bg-white text-secondary disabled:opacity-40">
