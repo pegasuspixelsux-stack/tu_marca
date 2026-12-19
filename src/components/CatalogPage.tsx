@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { Catalog } from "@/components/Catalog";
-import { CategoryPills } from "@/components/CategoryPills";
 import { categories } from "@/data/products";
 import { catalogUrl, categoryFilter, searchQuery } from "@/lib/searchQuery";
 import type { Filter } from "@/components/Storefront";
@@ -39,7 +38,6 @@ export function CatalogPage() {
     <div className="min-h-[70dvh] bg-surface">
       <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-4 md:pt-8">
         <h1 className="mb-1 text-xl font-bold tracking-tight uppercase md:text-2xl">Catálogo</h1>
-        <CategoryPills value={category} onChange={choose} />
         <Catalog
           query={query}
           category={category}
