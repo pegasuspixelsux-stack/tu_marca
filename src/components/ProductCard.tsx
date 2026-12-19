@@ -73,9 +73,17 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
         </motion.div>
         <div className={`flex min-w-0 flex-1 ${list ? "items-center gap-2" : "grid grid-cols-[minmax(0,1fr)_auto] content-between gap-x-2 gap-y-1.5 p-2"}`}>
           {!list && (
-            <h3 className={`col-span-2 truncate font-card font-semibold leading-snug ${view === "large" ? "text-xl" : "text-[0.95rem]"}`} title={product.name}>
-              {product.name}
-            </h3>
+            <div className="col-span-2 flex items-baseline justify-between gap-2">
+              <h3 className={`min-w-0 truncate font-card font-semibold leading-snug ${view === "large" ? "text-xl" : "text-[0.95rem]"}`} title={product.name}>
+                {product.name}
+              </h3>
+              {struck !== undefined && (
+                <s className="price shrink-0 text-xs text-muted">
+                  <span className="sr-only">Antes </span>
+                  {money(struck)}
+                </s>
+              )}
+            </div>
           )}
           <motion.div layout="position" transition={spring} className="min-w-0 flex-1 self-end">
             {list && (
@@ -86,7 +94,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
           </motion.div>
           {!list && (
             <motion.div layout="position" transition={spring} className="text-right [&_s]:mr-0 [&_s]:mb-0.5 [&_s]:block">
-              <Price struck={struck} value={price.finalPrice} wholesale={Boolean(client)} large={view === "large"} />
+              <Price value={price.finalPrice} wholesale={Boolean(client)} large={view === "large"} />
               {client && price.hasDiscount && (
                 <span className="mt-1 block w-fit rounded-2xl box bg-surface px-2 py-0.5 text-xs text-secondary ml-auto">
                   −{Math.round((1 - price.finalPrice / price.retailPrice) * 100)}% Nivel {client.level}
