@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { store } from "@/data/store";
 
-export const metadata: Metadata = { title: `Recolección de datos | ${store.name}` };
+export const metadata: Metadata = { title: "Recolección de datos", description: "Qué datos guarda Merkado en tu dispositivo y cuáles registra al hacer un pedido.", alternates: { canonical: "/datos" } };
 
 export default function DataPage() {
   return (

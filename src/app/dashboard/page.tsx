@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Dashboard } from "@/components/admin/Dashboard";
 
-export const metadata: Metadata = { title: "Panel Admin | Supermercado Demo" };
+export const metadata: Metadata = { title: "Panel Admin", robots: { index: false, follow: false } };
 
 export default function DashboardPage() {
   return (

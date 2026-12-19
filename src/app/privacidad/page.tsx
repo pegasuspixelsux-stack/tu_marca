@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { store } from "@/data/store";
 
-export const metadata: Metadata = { title: `Política de privacidad | ${store.name}` };
+export const metadata: Metadata = { title: "Política de privacidad", description: "Cómo usa Merkado tus datos: nombre, teléfono y dirección de entrega para preparar y entregar tu pedido.", alternates: { canonical: "/privacidad" } };
 
 export default function PrivacyPage() {
   return (

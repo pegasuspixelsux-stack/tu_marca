@@ -19,6 +19,7 @@ export function FooterBottom() {
           <li><Link href="/privacidad" className={link}>Política de privacidad</Link></li>
           <li><Link href="/datos" className={link}>Recolección de datos</Link></li>
           <li><a href="/productos/creditos.txt" className={link}>Créditos de las fotos</a></li>
+          <li><a href="/og.jpg" target="_blank" rel="noopener" className={link}>Vista previa Open Graph</a></li>
           <li><LoginLink tab="admin" className={`${link} underline underline-offset-4`}>Iniciar sesión (Admin)</LoginLink></li>
         </ul>
       </div>
