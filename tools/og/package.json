@@ -5,7 +5,7 @@
   "description": "Imagen Open Graph de Merkado, hecha con Remotion. Render: npm run render",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion still src/index.ts og ../../public/og.jpg --image-format=jpeg --jpeg-quality=88"
+    "render": "remotion still src/index.ts og out/og.png --image-format=png && node convert.cjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",
