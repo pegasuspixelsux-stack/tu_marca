@@ -112,7 +112,7 @@ function CartContents({ onPlaced }: { onPlaced: (id: string) => void }) {
         <ShoppingBasket aria-hidden strokeWidth={1.4} className="size-14 text-secondary" />
         <p className="font-display text-xl font-medium">Tu carrito está vacío</p>
         <p className="text-muted">Sumá productos con el botón + y aparecen acá.</p>
-        <Link href="/#catalogo" onClick={close} className={primary}>Ver productos</Link>
+        <Link href="/catalogo" onClick={close} className={primary}>Ver productos</Link>
         </div>
       </div>
     );

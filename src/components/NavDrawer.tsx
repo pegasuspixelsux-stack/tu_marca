@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, LogIn, LogOut, Store } from "lucide-react";
+import { Heart, LayoutDashboard, LogIn, LogOut, Store } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
 import { useWholesale } from "@/context/WholesaleContext";
@@ -49,6 +49,9 @@ export function NavDrawer() {
           <div className="mb-2 rounded-2xl box bg-surface p-4">
             <p className="">{client.name}</p>
             <p className="text-sm text-secondary">Mayorista, nivel {client.level}</p>
+            <Link href="/lista" onClick={close} className="press mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-dark font-semibold text-white">
+              <Heart aria-hidden className="size-4" /> Mi lista diaria
+            </Link>
             <button type="button" onClick={signOut} className="press mt-2 min-h-11 w-full rounded-2xl box bg-white">
               Cerrar sesión mayorista
             </button>

@@ -1,20 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { faqs, policies } from "@/data/content";
 import { store } from "@/data/store";
 import { categories, categoryDescriptions, type Category } from "@/data/products";
 import { CategoryIcon } from "@/components/CategoryIcons";
 import { About } from "@/components/About";
 import { Accordion } from "@/components/Accordion";
-import { Catalog } from "@/components/Catalog";
 import { MobileCollapse } from "@/components/MobileCollapse";
 import { Contact } from "@/components/Contact";
 import { BestSellers, Featured, LatestArrivals, Recommended } from "@/components/Featured";
 import { InfoBoxes } from "@/components/InfoBoxes";
 import { Footer } from "@/components/Footer";
 import { PromoBanner } from "@/components/PromoBanner";
-import { categoryFilter, searchQuery } from "@/lib/searchQuery";
+import { catalogUrl, categoryFilter, searchQuery } from "@/lib/searchQuery";
 
 /** Foto de fondo de cada categoría. Las cuatro nuevas reutilizan fotos existentes hasta tener las propias. */
 const categoryImages: Record<Category, string> = {
@@ -33,14 +33,12 @@ const categoryImages: Record<Category, string> = {
 export type Filter = Category | "Todos";
 
 export function Storefront() {
-  const query = searchQuery.useValue();
-  const setQuery = searchQuery.set;
-  const category = categoryFilter.useValue() as Filter;
-  const setCategory = (c: Filter) => categoryFilter.set(c);
+  const router = useRouter();
+  // Las categorías y las ofertas llevan al catálogo, que es donde se hacen los pedidos.
   const showOffer = (offer: Category) => {
-    setQuery("");
-    setCategory(offer);
-    document.getElementById("catalogo")?.scrollIntoView();
+    searchQuery.set("");
+    categoryFilter.set(offer);
+    router.push(catalogUrl("", offer));
   };
 
   return (
@@ -71,20 +69,6 @@ export function Storefront() {
         <InfoBoxes />
         <Recommended />
         <LatestArrivals />
-        {/* Contiene la fila fija y el catálogo: la fila deja de fijarse al terminar los productos. */}
-        <div>
-        {/* La grilla "Nuestros productos" ya no se muestra sola: aparece al buscar o elegir una categoría. */}
-        {(query.trim() || category !== "Todos") && (
-          <Catalog
-            query={query}
-            category={category}
-            onReset={() => {
-              setQuery("");
-              setCategory("Todos");
-            }}
-          />
-        )}
-        </div>
         <BestSellers />
         <section id="categorias" aria-labelledby="categorias-titulo" className="mt-10 max-md:-order-1 max-md:mt-6">
           <h2 id="categorias-titulo" className="mb-3 font-bold uppercase tracking-tight text-lg">Explorá el catálogo</h2>

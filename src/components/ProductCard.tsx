@@ -9,6 +9,7 @@ import { useWholesale } from "@/context/WholesaleContext";
 import type { Product } from "@/data/products";
 import { money } from "@/lib/format";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { catalogUrl } from "@/lib/searchQuery";
 import { ProductThumb } from "@/components/ProductThumb";
 
 export type View = "list" | "grid" | "large";
@@ -20,8 +21,8 @@ export const freshness = (p: Product) =>
 const spring = { type: "spring", duration: 0.4, bounce: 0 } as const;
 
 // forwardRef: AnimatePresence "popLayout" mide el nodo que sale.
-export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: View; eager?: boolean; hideArrow?: boolean }>(
-  function ProductCard({ product, view, eager, hideArrow }, ref) {
+export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: View; eager?: boolean; hideArrow?: boolean; toCatalog?: boolean }>(
+  function ProductCard({ product, view, eager, hideArrow, toCatalog }, ref) {
     const { add, setQuantity, lines } = useCart();
     const { client, priceOf } = useWholesale();
     const price = priceOf(product);
@@ -31,7 +32,8 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
     const quantity = lines.find((l) => l.key === product.id)?.quantity ?? 0;
     const list = view === "list";
     const label = freshness(product);
-    const href = `/producto/${product.id}`;
+    // En la portada las tarjetas llevan al catálogo (con el producto buscado), que es donde se hacen los pedidos.
+    const href = toCatalog ? catalogUrl(product.name, "Todos") : `/producto/${product.id}`;
 
     // Señal visual: toda la tarjeta es el enlace.
     const arrow = (
@@ -57,7 +59,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
         )}
         {!list && (
           <div className="absolute top-2 right-2 z-10 flex gap-1">
-            <FavoriteButton productKey={product.id} name={product.name} quantity={quantity || 1} />
+            {!toCatalog && <FavoriteButton productKey={product.id} name={product.name} quantity={quantity || 1} />}
             {!hideArrow && arrow}
           </div>
         )}
@@ -99,7 +101,9 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
                 {arrow}
               </div>
             )}
-            {product.inStock ? (
+            {toCatalog ? (
+              <span className="grid h-10 place-items-center rounded-lg bg-brand-light text-sm font-semibold">Pedir en el catálogo</span>
+            ) : product.inStock ? (
               <div className={`relative z-10 flex items-center justify-between gap-1 rounded-lg bg-brand-light p-0.5 ${list ? "w-36" : ""}`}>
                 <button type="button" onClick={() => setQuantity(product.id, quantity - 1)} disabled={quantity === 0} aria-label={`Quitar uno de ${product.name} del pedido`} className="press grid size-9 shrink-0 place-items-center rounded-lg bg-white text-secondary disabled:opacity-40">
                   <Minus aria-hidden className="size-5" />

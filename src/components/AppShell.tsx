@@ -49,7 +49,7 @@ function BarSpacer() {
   const { count } = useCart();
   const pathname = usePathname();
   // En las páginas con pie de página (portada y producto) ese espacio lo pone el relleno del pie, para que el color siga sin corte.
-  if (pathname === "/" || pathname.startsWith("/producto/")) return null;
+  if (pathname === "/" || pathname === "/catalogo" || pathname.startsWith("/producto/")) return null;
   return <div aria-hidden className={count > 0 ? "h-[calc(var(--tabbar)+5rem)] md:h-24" : "h-[var(--tabbar)] md:h-0"} />;
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCatalog } from "@/context/CatalogContext";
 import type { Product } from "@/data/products";
@@ -43,7 +44,8 @@ export function ProductScroller({ id, title, items, auto = false, flat = false }
     >
       <div className="mb-3 flex items-center justify-between">
         <h2 id={`${id}-titulo`} className="font-bold uppercase tracking-tight text-lg">{title}</h2>
-        <div className="flex gap-1">
+        <div className="flex items-center gap-1">
+          <Link href="/catalogo" className="mr-1 text-sm font-semibold text-secondary underline underline-offset-4">Ver todo</Link>
           <button type="button" aria-label="Anteriores" onClick={() => step(-1)} className="press grid size-9 place-items-center rounded-full text-black/35 hover:bg-black/5 hover:text-black focus-visible:text-black">
             <ChevronLeft aria-hidden className="size-5" strokeWidth={1.5} />
           </button>
@@ -57,7 +59,7 @@ export function ProductScroller({ id, title, items, auto = false, flat = false }
         className={`no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto [&>li]:w-[calc((100%-24px)/2.5)] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[calc((100%-36px)/3.5)] tl:[&>li]:w-[calc((100%-48px)/4.5)] lg:[&>li]:w-[calc((100%-60px)/5.5)] lp:[&>li]:w-[calc((100%-72px)/6.5)] ${flat ? "[&>li]:shadow-none" : ""}`}
       >
         {items.map((p) => (
-          <ProductCard key={p.id} product={p} view="grid" hideArrow />
+          <ProductCard key={p.id} product={p} view="grid" hideArrow toCatalog />
         ))}
       </ul>
     </section>

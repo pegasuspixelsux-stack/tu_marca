@@ -41,7 +41,7 @@ export function ProductDetail() {
     return (
       <main className="mx-auto min-h-[60dvh] max-w-xl px-4 py-10 text-center">
         <p className="">{hydrated ? "Este producto ya no está disponible." : "Cargando producto…"}</p>
-        <Link href="/#catalogo" className="mt-3 inline-flex min-h-11 items-center text-secondary underline">Volver al catálogo</Link>
+        <Link href="/catalogo" className="mt-3 inline-flex min-h-11 items-center text-secondary underline">Volver al catálogo</Link>
       </main>
     );
   }

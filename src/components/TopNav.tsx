@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { LogOut, Menu, Search, ShoppingCart, UserRound } from "lucide-react";
+import { Heart, LogOut, Menu, Search, ShoppingCart, UserRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useUI } from "@/context/UIContext";
-import { categoryFilter, searchModal, searchQuery } from "@/lib/searchQuery";
+import { useWholesale } from "@/context/WholesaleContext";
+import { catalogUrl, categoryFilter, searchModal, searchQuery } from "@/lib/searchQuery";
 import { categories } from "@/data/products";
 import { SearchBar } from "@/components/SearchBar";
 import { Modal } from "@/components/Modal";
@@ -25,19 +26,28 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
   const { count } = useCart();
   const { openCart, openMenu } = useUI();
   const { session, signOut } = useAuth();
+  const { client } = useWholesale();
   const query = searchQuery.useValue();
   const router = useRouter();
   const pathname = usePathname();
   const searchOpen = searchModal.useValue();
   const chosen = categoryFilter.useValue();
+  // Categorías y búsqueda llevan al catálogo, que es donde se hacen los pedidos.
+  const inCatalog = pathname === "/catalogo";
   const pick = (c: string) => {
     categoryFilter.set(c);
-    if (pathname !== "/") router.push("/#catalogo");
-    else document.getElementById("catalogo")?.scrollIntoView();
+    searchQuery.set("");
+    if (inCatalog) window.history.replaceState(null, "", catalogUrl("", c));
+    else router.push(catalogUrl("", c));
   };
   const onSearch = (v: string) => {
     searchQuery.set(v);
-    if (pathname !== "/") router.push("/");
+    if (inCatalog) {
+      window.history.replaceState(null, "", catalogUrl(v, categoryFilter.get()));
+    } else if (v.trim()) {
+      categoryFilter.set("Todos");
+      router.push(catalogUrl(v, "Todos"));
+    }
   };
 
   return (
@@ -66,6 +76,11 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
               className="press hidden size-11 place-items-center rounded-xl hover:bg-current/10 md:grid"
             >
               <UserRound aria-hidden className="size-6" />
+            </Link>
+          )}
+          {client && (
+            <Link href="/lista" aria-label="Mi lista diaria" title="Mi lista diaria" className="press grid size-11 place-items-center rounded-xl hover:bg-current/10">
+              <Heart aria-hidden className="size-6" />
             </Link>
           )}
           <button type="button" onClick={() => searchModal.set(true)} aria-label="Buscar productos" className="press grid size-11 place-items-center rounded-xl hover:bg-current/10 md:hidden">
@@ -109,7 +124,8 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
             type="button"
             onClick={() => {
               searchModal.set(false);
-              setTimeout(() => document.getElementById("catalogo")?.scrollIntoView(), 50);
+              if (!inCatalog) router.push(catalogUrl(query, "Todos"));
+              else setTimeout(() => document.getElementById("catalogo")?.scrollIntoView(), 50);
             }}
             className="press min-h-12 w-full rounded-lg bg-brand-dark font-semibold text-white"
           >
@@ -123,7 +139,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
           <button
             key={c}
             type="button"
-            aria-pressed={chosen === c}
+            aria-pressed={inCatalog && chosen === c}
             onClick={() => pick(c)}
             className="press h-full shrink-0 px-3 text-sm font-medium whitespace-nowrap text-current/70 underline-offset-[10px] hover:text-current aria-pressed:font-bold aria-pressed:text-current aria-pressed:underline aria-pressed:decoration-current aria-pressed:decoration-2"
           >

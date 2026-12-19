@@ -20,7 +20,7 @@ export function BottomNav() {
 
   const items = [
     { label: "Inicio", href: "/", icon: House, active: pathname === "/" },
-    { label: "Catálogo", href: "/#catalogo", icon: LayoutGrid, active: false },
+    { label: "Catálogo", href: "/catalogo", icon: LayoutGrid, active: false },
   ];
   const trailing = [
     { label: "Pedidos", href: admin ? "/dashboard?tab=orders" : "/pedidos", icon: ReceiptText, active: pathname === "/pedidos" },
