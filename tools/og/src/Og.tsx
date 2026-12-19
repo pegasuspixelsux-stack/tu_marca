@@ -12,42 +12,74 @@ const BLUE_DARK = "#1e3a8a";
 const BLUE_MID = "#1d4ed8";
 const BLUE_LIGHT = "#bae6fd";
 
-/** Texto grande a propósito: en WhatsApp la vista previa se ve muy chica. */
+/** Un solo fondo para toda la imagen: blanco con un degradado azul en dos esquinas opuestas. */
+const background = [
+  `radial-gradient(circle at 0% 0%, ${BLUE_LIGHT} 0%, rgba(186,230,253,0) 52%)`,
+  `radial-gradient(circle at 100% 100%, rgba(29,78,216,0.38) 0%, rgba(29,78,216,0) 55%)`,
+  WHITE,
+].join(", ");
+
+/** Marco de celular con una captura real de la portada de la app. */
+const Phone = ({ src, style }: { src: string; style: React.CSSProperties }) => (
+  <div
+    style={{
+      position: "absolute",
+      width: 400,
+      borderRadius: 50,
+      background: BLACK,
+      padding: 10,
+      boxShadow: "0 28px 56px rgba(30,58,138,0.4), 0 4px 12px rgba(0,0,0,0.3)",
+      ...style,
+    }}
+  >
+    <Img src={staticFile(src)} style={{ display: "block", width: "100%", borderRadius: 41 }} />
+  </div>
+);
+
+/** Poco texto y muy grande: en WhatsApp la vista previa se ve chica y tiene que llamar la atención. */
 export const Og = () => (
-  <AbsoluteFill style={{ background: WHITE, flexDirection: "row", fontFamily: inter.fontFamily }}>
-    {/* Columna izquierda: texto */}
-    <div style={{ width: 730, padding: "48px 40px 48px 56px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div style={{ width: 64, height: 64, borderRadius: 8, background: BLUE_MID, display: "grid", placeItems: "center", color: WHITE, fontFamily: poppins.fontFamily, fontWeight: 800, fontSize: 40 }}>M</div>
-        <div style={{ fontFamily: poppins.fontFamily, fontWeight: 800, fontSize: 48, color: BLACK, letterSpacing: -1 }}>Merkado</div>
+  <AbsoluteFill style={{ background, fontFamily: inter.fontFamily }}>
+    <div style={{ position: "absolute", left: 64, top: 52, display: "flex", alignItems: "center", gap: 18 }}>
+      {/* Ícono de la app: la misma canasta (lucide "shopping-basket") que usa el logo de la tienda. */}
+      <div style={{ width: 64, height: 64, borderRadius: 8, background: BLUE_MID, display: "grid", placeItems: "center" }}>
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={WHITE} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m15 11-1 9" />
+          <path d="m19 11-4-7" />
+          <path d="M2 11h20" />
+          <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+          <path d="M4.5 15.5h15" />
+          <path d="m5 11 4-7" />
+          <path d="m9 11 1 9" />
+        </svg>
       </div>
+      <div style={{ fontFamily: poppins.fontFamily, fontWeight: 800, fontSize: 50, color: BLACK, letterSpacing: -1 }}>Merkado</div>
+    </div>
 
+    <div
+      style={{
+        position: "absolute",
+        left: 64,
+        top: 0,
+        bottom: 0,
+        width: 680,
+        display: "flex",
+        alignItems: "center",
+        paddingTop: 40,
+        fontFamily: poppins.fontFamily,
+        fontWeight: 800,
+        fontSize: 108,
+        lineHeight: 1.0,
+        letterSpacing: -3,
+        color: BLACK,
+      }}
+    >
       <div>
-        <div style={{ fontFamily: poppins.fontFamily, fontWeight: 800, fontSize: 84, lineHeight: 1.02, color: BLACK, letterSpacing: -2.5 }}>
-          Tu súper
-          <br />
-          de barrio,
-          <br />
-          <span style={{ color: BLUE_DARK }}>a domicilio</span>
-        </div>
-        <div style={{ marginTop: 22, fontSize: 34, fontWeight: 600, color: BLACK, lineHeight: 1.25 }}>
-          Frutas, lácteos, pan y más.
-          <br />
-          Envío gratis desde $U&nbsp;2.500
-        </div>
-      </div>
-
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <div style={{ background: BLACK, color: WHITE, borderRadius: 8, padding: "12px 24px", fontSize: 30, fontWeight: 600, whiteSpace: "nowrap" }}>Pedí online</div>
-        <div style={{ background: BLUE_LIGHT, color: BLACK, borderRadius: 8, padding: "12px 24px", fontSize: 30, fontWeight: 600, whiteSpace: "nowrap" }}>Entregas de 6 a 12 h</div>
+        Tu mercado
+        <br />
+        <span style={{ color: BLUE_DARK }}>en móvil</span>
       </div>
     </div>
 
-    {/* Columna derecha: imagen */}
-    <div style={{ position: "relative", width: 470, height: 630 }}>
-      <Img src={staticFile("mercado.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg, ${BLUE_DARK}66, transparent 45%)` }} />
-      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 14, background: BLUE_DARK }} />
-    </div>
+    <Phone src="app-home.png" style={{ left: 756, top: 40 }} />
   </AbsoluteFill>
 );
