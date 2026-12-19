@@ -23,7 +23,7 @@ function Item({ entry }: { entry: Entry }) {
 
   return (
     <div className="overflow-hidden rounded-2xl box bg-white">
-      <h3 className="font-sans">
+      <h3 className="font-card font-semibold">
         <button
           type="button"
           id={`${id}-button`}

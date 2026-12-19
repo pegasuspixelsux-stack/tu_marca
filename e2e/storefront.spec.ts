@@ -36,7 +36,7 @@ test("navegación, búsqueda, categorías y vistas", async ({ page, isMobile }) 
   await noOverflow(page);
 
   const header = page.locator("header");
-  const logo = await header.getByRole("link", { name: "Your Logo" }).boundingBox();
+  const logo = await header.getByRole("link", { name: "Tu marca" }).boundingBox();
   const menu = header.getByRole("button", { name: "Abrir menú" });
   if (isMobile) {
     expect(logo!.x).toBeLessThan(40);

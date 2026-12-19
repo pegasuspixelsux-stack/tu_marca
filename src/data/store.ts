@@ -16,7 +16,7 @@ export const store = {
   /** Páginas de ejemplo: reemplazar por las cuentas reales de la tienda. */
   social: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/" },
   minimumOrder: 500,
-  freeDeliveryFrom: 2000,
+  freeDeliveryFrom: 2500,
   deliveryFee: 150,
 };
 

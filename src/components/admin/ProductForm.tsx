@@ -9,6 +9,7 @@ import { primaryButton } from "@/components/admin/ui";
 const defaultIcon: Record<Category, IconKey> = {
   "Frutas y Verduras": "apple", "Lácteos": "milk", "Panadería": "wheat",
   "Bebidas": "glass", "Carnicería": "beef", "Almacén": "box",
+  "Congelados": "box", "Limpieza": "box", "Perfumería": "box", "Mascotas": "box",
 };
 
 export function ProductForm({ product, onDone }: { product?: Product; onDone: () => void }) {

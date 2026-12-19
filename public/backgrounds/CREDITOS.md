@@ -11,3 +11,4 @@ Fotos de las ofertas (Wikimedia Commons, reducidas):
 - oferta-panaderia.jpg: Zeynel Cebeci, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bread_-_Ekmek.jpg
 - oferta-bebidas.jpg: PattayaPatrol, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:DZ6_0938_A_nighttime_market_stall_displays_rows_of_fresh_fruit_and_colorful_bottled_juices_under_warm_lights_as_a_vendor_waits_nearby_and_shoppers_browse_the_bustling_walkway.jpg
 - oferta-carniceria.jpg: Ceeseven, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Assorted_Raw_Beef,_Pork_%26_Chicken_Slices_for_Yakiniku.jpg
+- reparto.jpg: Spartan delivery truck, Romulus, Michigan, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Spartan_delivery_truck_Romulus_Michigan.JPG (reducida)

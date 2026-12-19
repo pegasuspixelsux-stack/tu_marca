@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { Search, X } from "lucide-react";
 
 let pending = false;
@@ -17,8 +18,9 @@ export function requestSearch() {
   pending = true;
 }
 
-export function SearchBar({ value, onChange, variant }: { value: string; onChange: (v: string) => void; variant: "mobile" | "desktop" }) {
+export function SearchBar({ value, onChange, className = "", focusOnMount = false }: { value: string; onChange: (v: string) => void; className?: string; focusOnMount?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!pending) return;
@@ -27,10 +29,17 @@ export function SearchBar({ value, onChange, variant }: { value: string; onChang
       focusSearch();
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [pathname]);
+
+  // Dentro de una ventana el foco inicial lo toma el botón de cerrar; se pide el del campo un instante después.
+  useEffect(() => {
+    if (!focusOnMount) return;
+    const timer = setTimeout(() => input.current?.focus({ preventScroll: true }), 120);
+    return () => clearTimeout(timer);
+  }, [focusOnMount]);
 
   return (
-    <div role="search" className={variant === "mobile" ? "search-dock sticky top-16 z-20 py-2 md:hidden" : "hidden min-w-64 flex-1 md:block"}>
+    <div role="search" className={className}>
       <div className="relative">
       <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
       <input
@@ -42,7 +51,7 @@ export function SearchBar({ value, onChange, variant }: { value: string; onChang
         aria-label="Buscar productos por nombre o categoría"
         placeholder="Buscar productos o categorías"
         enterKeyHint="search"
-        className="h-12 w-full rounded-2xl box bg-white pr-12 pl-12 text-base placeholder:text-muted"
+        className="h-11 w-full rounded-2xl bg-white text-black pr-12 pl-12 text-base placeholder:text-muted"
       />
       {value && (
         <button

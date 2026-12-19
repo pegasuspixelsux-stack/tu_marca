@@ -1,4 +1,4 @@
-import { BadgePercent, ChartColumn, Columns3, Megaphone, Package, ReceiptText, Settings, Tags, Truck, Users } from "lucide-react";
+import { BadgePercent, ChartColumn, Columns3, Megaphone, Package, Palette, ReceiptText, Settings, Tags, Truck, Users } from "lucide-react";
 
 /** Secciones del panel: se usan en el menú lateral y en el menú móvil. */
 export const adminTabs = [
@@ -12,4 +12,5 @@ export const adminTabs = [
   { id: "reports", label: "Reportes", icon: ChartColumn },
   { id: "offers", label: "Ofertas", icon: Megaphone },
   { id: "settings", label: "Configuración", icon: Settings },
+  { id: "brand", label: "Guía de marca", icon: Palette },
 ] as const;

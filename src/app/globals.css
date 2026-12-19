@@ -1,33 +1,35 @@
 @import "tailwindcss" source("../");
 
-/* Paleta orgánica FreshBasket. */
+/* ── Guía de marca ──────────────────────────────────────────
+   Colores base: blanco y negro. Detalle: tres azules (oscuro, medio y claro).
+   Todo lo demás se deriva de estos cinco (mezclas o transparencias); no se agregan más colores.
+   Única excepción: el rojo de error en formularios (--danger). Ver Panel › Guía de marca. */
 :root {
-  --bg-canvas: #ffffff;
-  --bg-soft-tint: #eef5fb;
-  --border-soft: #d3e2f0;
-  --brand-primary: #1d4ed8;
-  --brand-primary-hover: #1e40af;
-  --brand-deep: #1e3a8a;
-  --text-primary: #1a2233;
-  --text-muted: #566275;
   --white: #ffffff;
-  --shade-05: rgb(26 34 51 / 0.05);
-  --shade-08: rgb(26 34 51 / 0.08);
-  --shade-22: rgb(26 34 51 / 0.22);
+  --black: #000000;
+  --blue-dark: #1e3a8a;
+  --blue-mid: #1d4ed8;
+  --blue-light: #bae6fd;
+
+  --bg-canvas: var(--white);
+  --bg-soft-tint: color-mix(in srgb, var(--blue-light) 28%, var(--white));
+  --border-soft: color-mix(in srgb, var(--blue-light) 75%, var(--white));
+  --brand-primary: var(--blue-mid);
+  --brand-primary-hover: var(--blue-dark);
+  --brand-deep: var(--blue-dark);
+  --text-primary: var(--black);
+  --text-muted: rgb(0 0 0 / 0.65);
+  --shade-05: rgb(0 0 0 / 0.05);
+  --shade-08: rgb(0 0 0 / 0.08);
+  --shade-22: rgb(0 0 0 / 0.22);
   --corner-shade: rgb(0 0 0 / 0.45);
-  --deep-light: #2548a8;
-  --deep-dark: #172554;
-  --sun: #ffd43b;
-  --deep-glass-94: rgb(30 58 138 / 0.94);
   --deep-glass-95: rgb(30 58 138 / 0.95);
-  --deep-shadow: rgb(15 30 80 / 0.45);
+  --deep-shadow: rgb(0 0 0 / 0.35);
   --white-97: rgb(255 255 255 / 0.97);
   --white-95: rgb(255 255 255 / 0.95);
   --white-98: rgb(255 255 255 / 0.98);
-  --field-border: #6f7c91;
+  --field-border: rgb(0 0 0 / 0.55);
   --danger: #a5362b;
-  --nav-yellow: #fff3b0;
-  --scroll-yellow: #bae6fd;
 }
 
 @theme inline {
@@ -42,20 +44,19 @@
   /* El borde de un campo de formulario necesita 3:1. */
   --color-field: var(--field-border);
   --color-danger: var(--danger);
+  --color-brand-dark: var(--blue-dark);
+  --color-brand-mid: var(--blue-mid);
+  --color-brand-light: var(--blue-light);
 }
 
-@theme {
-  --radius-sm: 1rem;
-  --radius-md: 1rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1rem;
-}
-
+/* Tipografías: títulos Poppins; tarjetas, cuerpo y resto del texto Inter en tres pesos. */
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+  --font-title: var(--font-poppins), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-card: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-title);
 }
 
 @theme {
@@ -104,11 +105,19 @@ body {
   p, a, li, dt, dd, label, legend, summary, button, input, select, textarea {
     letter-spacing: -0.015em;
   }
+  /* Títulos: Poppins en negrita. */
   h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+  /* Resto del texto (botones, etiquetas, campos): Inter 500. */
+  button, label, legend, summary, input, select, textarea {
+    font-family: var(--font-ui);
+  }
+  button, label, legend, summary {
+    font-weight: 500;
   }
   h1, h2 {
     color: var(--text-primary);
@@ -168,7 +177,7 @@ button {
 @utility field {
   width: 100%;
   min-height: 2.75rem;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   border: 1px solid var(--color-field);
   background: var(--white);
   padding: 0.5rem 0.75rem;
@@ -202,29 +211,21 @@ button {
   font-weight: 700;
 }
 
-.bg-secondary {
-  background-image: linear-gradient(160deg, var(--deep-light), var(--brand-deep) 55%, var(--deep-dark));
-}
 
-/* ── Barra superior: transparente con texto negro ── */
+/* ── Barra superior: negra con texto blanco ── */
 .topbar {
-  color: var(--text-primary);
-  background: transparent;
-  transition:
-    background-color 200ms ease,
-    box-shadow 200ms ease;
+  color: #fff;
+  background: #000;
 }
-/* Al desplazarse se vuelve amarillo sólido. */
 .topbar[data-scrolled="true"] {
-  background: var(--scroll-yellow);
   box-shadow: 0 2px 12px var(--shade-08);
 }
 .topbar :focus-visible {
-  outline-color: var(--text-primary);
+  outline-color: #fff;
 }
 .topbar [data-testid="cart-count"] {
-  background: var(--text-primary);
-  color: var(--white);
+  background: #fff;
+  color: #000;
 }
 /* El buscador móvil queda fijo bajo la barra con el mismo amarillo. */
 .search-dock {

@@ -17,11 +17,12 @@ import { PipelineTab } from "@/components/admin/PipelineTab";
 import { ProductsTab } from "@/components/admin/ProductsTab";
 import { ReportsTab } from "@/components/admin/ReportsTab";
 import { SettingsTab } from "@/components/admin/SettingsTab";
+import { BrandTab } from "@/components/admin/BrandTab";
 import { TiersTab } from "@/components/admin/TiersTab";
 import { UsersTab } from "@/components/admin/UsersTab";
 import { WholesaleTab } from "@/components/admin/WholesaleTab";
 
-const views = { orders: OrdersTab, pipeline: PipelineTab, fleet: FleetTab, products: ProductsTab, users: UsersTab, wholesale: WholesaleTab, tiers: TiersTab, reports: ReportsTab, offers: OffersTab, settings: SettingsTab };
+const views = { orders: OrdersTab, pipeline: PipelineTab, fleet: FleetTab, products: ProductsTab, users: UsersTab, wholesale: WholesaleTab, tiers: TiersTab, reports: ReportsTab, offers: OffersTab, settings: SettingsTab, brand: BrandTab };
 const tabs = adminTabs.map((t) => ({ ...t, view: views[t.id] }));
 
 export function Dashboard() {
@@ -43,14 +44,14 @@ export function Dashboard() {
   const label = (text: string) => (open ? text : <span className="md:sr-only">{text}</span>);
   return (
     <div className="px-4 py-5 md:px-6">
-      <aside className={`md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:flex-col md:rounded-r-2xl md:bg-linear-to-b ${open ? "md:w-[17.6rem]" : "md:w-[4.5rem]"} md:from-(--brand-deep) md:to-(--deep-dark) md:p-3 md:text-white md:shadow-[0_6px_18px_var(--shade-08)]`}>
+      <aside className={`md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:flex-col md:rounded-r-2xl ${open ? "md:w-[17.6rem]" : "md:w-[4.5rem]"} md:bg-brand-dark md:p-3 md:text-white md:shadow-[0_6px_18px_var(--shade-08)]`}>
         {/* Fila del logo y el botón de contraer: solo en escritorio; en móvil el logo está en la barra superior. */}
         <div className={`hidden items-center justify-between gap-2 md:flex ${open ? "" : "md:flex-col"}`}>
           <div className="min-w-0">
             {/* En móvil la barra superior ya muestra el logo. */}
             <Link href="/" className="hidden min-h-11 items-center gap-2 md:flex">
               <BrandIcon />
-              <span className={`font-display text-[1.05rem] font-medium whitespace-nowrap ${open ? "" : "md:sr-only"}`}>Your Logo</span>
+              <span className={`font-display text-[1.05rem] font-medium whitespace-nowrap ${open ? "" : "md:sr-only"}`}>Tu marca</span>
             </Link>
             
           </div>
@@ -83,7 +84,7 @@ export function Dashboard() {
                 aria-label={text}
                 className={`relative flex min-h-12 shrink-0 flex-none flex-col whitespace-nowrap items-center justify-center gap-1 rounded-2xl px-1.5 text-xs aria-[current=page]:font-semibold aria-[current=page]:text-secondary md:aria-[current=page]:text-ink md:min-h-11 md:flex-none md:flex-row md:gap-2 md:px-3 md:text-sm ${open ? "md:justify-start" : "md:justify-center"}`}
               >
-                {tab.id === id && <motion.span layoutId="admin-tab" transition={{ type: "spring", duration: 0.35, bounce: 0.1 }} className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-secondary md:inset-0 md:h-auto md:rounded-2xl md:bg-(--sun)" />}
+                {tab.id === id && <motion.span layoutId="admin-tab" transition={{ type: "spring", duration: 0.35, bounce: 0.1 }} className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-secondary md:inset-0 md:h-auto md:rounded-2xl md:bg-brand-light" />}
                 <Icon aria-hidden className={`relative ${open ? "size-4" : "md:size-5"}`} />
                 <span className={`relative ${open ? "" : "md:sr-only"}`}>{text}</span>
               </Link>

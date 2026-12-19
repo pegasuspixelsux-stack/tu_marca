@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { House, LayoutGrid, ReceiptText, Search, UserRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
-import { focusSearch, requestSearch } from "@/components/SearchBar";
+import { searchModal } from "@/lib/searchQuery";
 
 const tab = "press flex h-16 rounded-xl flex-col items-center justify-center gap-1 text-[0.72rem]";
 
@@ -44,21 +44,14 @@ export function BottomNav() {
   );
 
   return (
-    <nav aria-label="Accesos rápidos" className="fixed inset-x-3 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl glass-light rounded-2xl px-1 md:hidden">
+    <nav aria-label="Accesos rápidos" className="fixed inset-x-3 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl rounded-2xl border border-white/60 bg-white/55 px-1 shadow-[0_8px_30px_var(--shade-22)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
       <ul className="grid grid-cols-5">
         {items.map(link)}
         <li>
           <button
             type="button"
             className={`${tone(false)} w-full`}
-            onClick={() => {
-              // Enfocar dentro del gesto para que iOS abra el teclado.
-              if (pathname === "/") focusSearch();
-              else {
-                requestSearch();
-                router.push("/");
-              }
-            }}
+            onClick={() => searchModal.set(true)}
           >
             <Search aria-hidden className="size-6" strokeWidth={1.8} />
             Buscar

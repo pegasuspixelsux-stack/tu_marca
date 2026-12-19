@@ -2,29 +2,18 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LayoutGrid, List, SearchX, Square } from "lucide-react";
+import { SearchX } from "lucide-react";
 import { useCatalog } from "@/context/CatalogContext";
 import { useWholesale } from "@/context/WholesaleContext";
 import { normalize } from "@/lib/format";
-import { ProductCard, type View } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
 import type { Filter } from "@/components/Storefront";
-
-const views = [
-  { id: "list", label: "Vista de lista", icon: List },
-  { id: "grid", label: "Vista en cuadrícula", icon: LayoutGrid },
-  { id: "large", label: "Vista grande", icon: Square },
-] as const;
 
 const PAGE_SIZES = [24, 48, 72, 96];
 
-const layouts: Record<View, string> = {
-  list: "grid-cols-1 md:grid-cols-2 min-[85rem]:grid-cols-3",
-  grid: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5",
-  large: "grid-cols-1 mx-auto max-w-xl",
-};
+const gridClass = "grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
 
 export function Catalog({ query, category, onReset }: { query: string; category: Filter; onReset: () => void }) {
-  const [view, setView] = useState<View>("grid");
   const { products } = useCatalog();
   const { client, tierName, signOut } = useWholesale();
   const q = normalize(query);
@@ -54,20 +43,10 @@ export function Catalog({ query, category, onReset }: { query: string; category:
       )}
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
-          <h2 id="catalogo-titulo" className="text-2xl leading-tight">
+          <h2 id="catalogo-titulo" className="font-bold uppercase tracking-tight text-lg leading-tight">
             {category === "Todos" ? "Nuestros productos" : category}
           </h2>
           <p role="status" className="text-sm text-muted">{visible.length} {visible.length === 1 ? "producto" : "productos"}</p>
-        </div>
-        <div role="group" aria-label="Cambiar vista" className="flex shrink-0 rounded-xl box bg-surface p-1">
-          {views.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" aria-label={label} aria-pressed={view === id} onClick={() => setView(id)} className="press relative grid size-10 place-items-center rounded-lg">
-              {view === id && (
-                <motion.span layoutId="view-indicator" transition={{ type: "spring", duration: 0.35, bounce: 0.1 }} className="absolute inset-0 rounded-lg bg-white shadow-sm" />
-              )}
-              <Icon aria-hidden className="relative size-5" />
-            </button>
-          ))}
         </div>
       </div>
 
@@ -83,10 +62,10 @@ export function Catalog({ query, category, onReset }: { query: string; category:
           </button>
         </div>
       ) : (
-        <ul data-view={view} className={`relative grid gap-3 ${layouts[view]}`}>
+        <ul data-view="grid" className={`relative grid gap-3 ${gridClass}`}>
           <AnimatePresence initial={false} mode="popLayout">
             {visible.slice((page - 1) * size, page * size).map((product, index) => (
-              <ProductCard key={product.id} product={product} view={view} eager={index < 5} />
+              <ProductCard key={product.id} product={product} view="grid" eager={index < 5} />
             ))}
           </AnimatePresence>
         </ul>

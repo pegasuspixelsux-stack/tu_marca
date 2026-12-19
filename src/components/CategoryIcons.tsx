@@ -52,6 +52,34 @@ const shapes: Record<Filter, React.ReactNode> = {
       <path d="M10 14h12M10 21h12" />
     </>
   ),
+  "Congelados": (
+    <>
+      <path d="M16 4v24M6 10l20 12M26 10L6 22" />
+      <circle cx="16" cy="16" r="3" fill="currentColor" fillOpacity=".2" />
+    </>
+  ),
+  "Limpieza": (
+    <>
+      <path d="M12 5h8v4h-8z" fill="currentColor" fillOpacity=".2" />
+      <path d="M10 9h12l2 5v13H8V14z" />
+      <path d="M12 18h8" />
+    </>
+  ),
+  "Perfumería": (
+    <>
+      <rect x="13" y="4" width="6" height="5" rx="1.500" />
+      <rect x="8" y="9" width="16" height="19" rx="4" fill="currentColor" fillOpacity=".2" />
+      <circle cx="16" cy="19" r="3" />
+    </>
+  ),
+  "Mascotas": (
+    <>
+      <circle cx="9" cy="12" r="2.500" fill="currentColor" fillOpacity=".2" />
+      <circle cx="15" cy="7.500" r="2.500" fill="currentColor" fillOpacity=".2" />
+      <circle cx="21" cy="12" r="2.500" fill="currentColor" fillOpacity=".2" />
+      <path d="M9 23c0-4 3-7 7-7s7 3 7 7c0 2-2 3-4 2-2-1-4-1-6 0-2 1-4 0-4-2z" fill="currentColor" fillOpacity=".2" />
+    </>
+  ),
 };
 
 export function CategoryIcon({ name, className }: { name: Filter; className?: string }) {

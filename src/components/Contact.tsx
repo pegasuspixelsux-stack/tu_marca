@@ -4,8 +4,8 @@ import { ContactForm } from "@/components/ContactForm";
 
 export function Contact() {
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="mt-24 pb-20 md:mt-32 md:pb-28 md:mx-auto md:max-w-[1200px]">
-      <h2 id="contacto-titulo" className="mb-4 text-3xl">Contacto</h2>
+    <section id="contacto" aria-labelledby="contacto-titulo" className="md:mt-32 md:pb-28 md:mx-auto md:max-w-[1200px]">
+      <h2 id="contacto-titulo" className="mb-4 font-bold uppercase tracking-tight text-lg max-md:hidden">Contacto</h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="overflow-hidden rounded-2xl box bg-white">
           <MapCard />
@@ -30,11 +30,11 @@ function MapCard() {
   return (
     <div className="relative">
       <svg viewBox="0 0 400 180" role="img" aria-label="Plano ilustrativo de la ubicación del local" className="block w-full bg-surface" preserveAspectRatio="xMidYMid slice">
-        <rect x="262" y="104" width="118" height="62" rx="6" fill="#1d4ed8" opacity="0.15" />
-        <path d="M0 40H400M0 92H400M0 172H400M70 0V180M156 0V180M250 0V180M390 0V180" stroke="#fff" strokeWidth="12" fill="none" />
-        <path d="M-10 160L410 20" stroke="#d3e2f0" strokeWidth="16" />
-        <path d="M200 92c-9-11-13-17-13-23a13 13 0 0 1 26 0c0 6-4 12-13 23z" fill="#1e3a8a" />
-        <circle cx="200" cy="69" r="5" fill="#fff" />
+        <rect x="262" y="104" width="118" height="62" rx="6" className="fill-brand-mid" opacity="0.15" />
+        <path d="M0 40H400M0 92H400M0 172H400M70 0V180M156 0V180M250 0V180M390 0V180" className="stroke-white" strokeWidth="12" fill="none" />
+        <path d="M-10 160L410 20" className="stroke-line" strokeWidth="16" />
+        <path d="M200 92c-9-11-13-17-13-23a13 13 0 0 1 26 0c0 6-4 12-13 23z" className="fill-brand-dark" />
+        <circle cx="200" cy="69" r="5" className="fill-white" />
       </svg>
       <p className="absolute bottom-2 left-2 rounded-lg bg-white px-2 py-1 text-xs">Plano ilustrativo</p>
     </div>

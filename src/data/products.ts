@@ -1,4 +1,4 @@
-export const categories = ["Frutas y Verduras", "Lácteos", "Panadería", "Bebidas", "Carnicería", "Almacén"] as const;
+export const categories = ["Frutas y Verduras", "Lácteos", "Panadería", "Bebidas", "Carnicería", "Almacén", "Congelados", "Limpieza", "Perfumería", "Mascotas"] as const;
 
 export type Category = (typeof categories)[number];
 
@@ -65,4 +65,8 @@ export const categoryDescriptions: Record<Category, string> = {
   "Bebidas": "Guardala en un lugar fresco y sin sol directo. Servila bien fría.",
   "Carnicería": "Se prepara al armar tu pedido. Refrigerá al recibirlo y consumí pronto.",
   "Almacén": "Producto de despensa. Conservalo cerrado, en un lugar seco.",
+  "Congelados": "Se entrega congelado. Llevalo al freezer enseguida y no lo vuelvas a congelar.",
+  "Limpieza": "Para el hogar. Guardalo cerrado, lejos de los alimentos y del alcance de los niños.",
+  "Perfumería": "Cuidado personal. Conservalo en un lugar fresco y seco.",
+  "Mascotas": "Alimento y accesorios para tu mascota. Guardalo cerrado y seco.",
 };

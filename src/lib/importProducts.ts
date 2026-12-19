@@ -5,6 +5,7 @@ import { normalize } from "@/lib/format";
 const defaultIcon: Record<Category, IconKey> = {
   "Frutas y Verduras": "apple", "Lácteos": "milk", "Panadería": "wheat",
   "Bebidas": "soda", "Carnicería": "beef", "Almacén": "box",
+  "Congelados": "box", "Limpieza": "box", "Perfumería": "box", "Mascotas": "box",
 };
 
 export type ImportPlan = {
