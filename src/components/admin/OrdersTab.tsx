@@ -4,10 +4,11 @@ import { useState } from "react";
 import { Printer } from "lucide-react";
 import { useData } from "@/context/DataContext";
 import { money, when } from "@/lib/format";
-import { deliveryLabel, itemsTotal, orderTotal } from "@/lib/order";
+import { awaitingAuthorization, orderTotal } from "@/lib/order";
 import { orderStatuses, type Order } from "@/lib/types";
 import { Drawer } from "@/components/Drawer";
 import { Modal } from "@/components/Modal";
+import { AdjustOrder } from "@/components/admin/AdjustOrder";
 import { PhoneOrder } from "@/components/admin/PhoneOrder";
 import { statusTone } from "@/components/StatusBadge";
 import { button, TabHeader } from "@/components/admin/ui";
@@ -47,13 +48,16 @@ function StatusSelect({ order }: { order: Order }) {
     <div role="group" aria-label={`Estado del pedido ${order.id}`} className="flex flex-wrap gap-1.5">
       {orderStatuses.map((s) => {
         const active = order.status === s;
+        const blocked = awaitingAuthorization(order) && s !== "Pendiente" && s !== "Cancelado";
         return (
           <button
             key={s}
             type="button"
+            disabled={blocked}
+            title={blocked ? "Falta la autorización del cliente" : undefined}
             aria-pressed={active}
             onClick={() => setStatus(order.id, s)}
-            className={`press min-h-11 rounded-xl px-3 text-sm whitespace-nowrap ${active ? `${statusTone[s]} font-semibold` : "border border-line bg-white text-muted hover:text-ink"}`}
+            className={`press min-h-11 rounded-xl px-3 text-sm whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40 ${active ? `${statusTone[s]} font-semibold` : "border border-line bg-white text-muted hover:text-ink"}`}
           >
             {s}
           </button>
@@ -64,7 +68,9 @@ function StatusSelect({ order }: { order: Order }) {
 }
 
 function PaymentRow({ order }: { order: Order }) {
-  const { setPaid } = useData();
+  const { setPaid, processPayment } = useData();
+  const total = orderTotal(order);
+  const gap = order.paid && order.paidAmount !== undefined ? total - order.paidAmount : 0;
   const options = [{ label: "Pago pendiente", value: false }, { label: "Pago confirmado", value: true }];
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -85,6 +91,13 @@ function PaymentRow({ order }: { order: Order }) {
           );
         })}
       </div>
+      {/* El cobro se procesa sobre el total final, ya ajustado por el operador. */}
+      {awaitingAuthorization(order) && <p className="text-sm text-muted">El pago se procesa cuando el cliente autorice el ajuste.</p>}
+      {!awaitingAuthorization(order) && (!order.paid || gap !== 0) && order.status !== "Cancelado" && (
+        <button type="button" onClick={() => processPayment(order.id)} className="press min-h-11 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white hover:brightness-95">
+          {order.paid ? `Procesar diferencia (${money(Math.abs(gap))})` : `Procesar pago (${money(total)})`}
+        </button>
+      )}
     </div>
   );
 }
@@ -108,6 +121,7 @@ export function OrdersTab() {
               <p className="price text-lg">{money(orderTotal(o))}</p>
             </div>
             <p className="">{o.customer} <span className="font-normal text-muted">{o.phone}</span></p>
+            <p className="text-sm text-muted">Pago: <span className="font-semibold text-ink">{o.payment ?? "Sin definir"}</span>{o.paid ? ", cobrado" : ", pendiente de cobro"}</p>
             {o.wholesale && <p className="text-sm text-secondary">Mayorista: {o.wholesale.name}, {o.wholesale.tierName}{o.channel === "phone" ? ", por teléfono" : ""}</p>}
             <p className="truncate text-sm text-muted">{o.items.map((i) => `${i.quantity} x ${i.name}`).join(", ")}</p>
             <div className="mt-3 space-y-2">
@@ -142,21 +156,8 @@ export function OrdersTab() {
               <p className="text-muted">{detail.address}</p>
               <p className="text-sm text-muted">{when(detail.createdAt)}</p>
             </div>
-            <ul className="divide-y divide-line border-y border-line">
-              {detail.items.map((i) => (
-                <li key={i.id} className="flex justify-between gap-3 py-2">
-                  <span>{i.quantity} x {i.name} <span className="text-muted">({i.unit})</span></span>
-                  <span className="price shrink-0">{money(i.price * i.quantity)}</span>
-                </li>
-              ))}
-            </ul>
+            <AdjustOrder key={`${detail.id}-${detail.adjusted?.at ?? ""}`} order={detail} />
             {detail.notes && <p><span className="">Notas:</span> {detail.notes}</p>}
-            <dl className="tabular-nums">
-              <div className="price flex justify-between"><dt>Subtotal</dt><dd>{money(itemsTotal(detail.items))}</dd></div>
-              {detail.tax ? <div className="price flex justify-between"><dt>IVA ({detail.taxRate}%)</dt><dd>{money(detail.tax)}</dd></div> : null}
-              <div className="price flex justify-between"><dt>Envío</dt><dd>{deliveryLabel(detail)}</dd></div>
-              <div className="price flex justify-between font-display text-xl font-medium"><dt>Total</dt><dd>{money(orderTotal(detail))}</dd></div>
-            </dl>
           </div>
         )}
       </Modal>

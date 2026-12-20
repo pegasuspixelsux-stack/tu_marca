@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { SearchX } from "lucide-react";
 import { useCatalog } from "@/context/CatalogContext";
 import { useWholesale } from "@/context/WholesaleContext";

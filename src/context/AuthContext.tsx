@@ -11,7 +11,7 @@ import { usersStore } from "@/context/DataContext";
 import { signInWholesale, signOutWholesale } from "@/context/WholesaleContext";
 import { digits } from "@/lib/format";
 import { persisted, useHydrated } from "@/lib/persisted";
-import type { Session, User } from "@/lib/types";
+import { isStaff, type Session, type User } from "@/lib/types";
 
 export const demoAdmin = { email: "admin@demo.example", password: "demo1234" };
 
@@ -25,7 +25,7 @@ function start(user: User): Session {
 
 const actions = {
   async signInStaff(email: string, password: string): Promise<Session> {
-    const user = usersStore.get().find((u) => u.role === "Admin" && u.email === email.trim().toLowerCase());
+    const user = usersStore.get().find((u) => isStaff(u.role) && u.email === email.trim().toLowerCase());
     if (!user || !user.active || password !== demoAdmin.password) {
       throw new Error("Email o contraseña incorrectos.");
     }
@@ -38,7 +38,7 @@ const actions = {
       sessionStore.set(session);
       return session;
     }
-    const user = usersStore.get().find((u) => u.role !== "Admin" && digits(u.phone) === digits(phone));
+    const user = usersStore.get().find((u) => !isStaff(u.role) && digits(u.phone) === digits(phone));
     if (!user || user.pin !== pin) throw new Error("Teléfono o PIN incorrectos.");
     if (!user.active) throw new Error("La cuenta está inactiva. Contactá a la tienda.");
     return start(user);

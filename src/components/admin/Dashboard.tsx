@@ -1,5 +1,6 @@
 "use client";
 
+import { isStaff } from "@/lib/types";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Fragment, useEffect } from "react";
@@ -30,7 +31,7 @@ export function Dashboard() {
   const { session, ready } = useAuth();
   const router = useRouter();
   const requested = useSearchParams().get("tab");
-  const allowed = session?.role === "Admin";
+  const allowed = isStaff(session?.role);
 
   // Guardia solo de interfaz; con un backend real, validar en el servidor.
   useEffect(() => {
@@ -44,7 +45,7 @@ export function Dashboard() {
   const label = (text: string) => (open ? text : <span className="md:sr-only">{text}</span>);
   return (
     <div className="px-4 py-5 md:px-6">
-      <aside className={`md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:flex-col md:rounded-r-2xl ${open ? "md:w-[17.6rem]" : "md:w-[4.5rem]"} md:bg-brand-dark md:p-3 md:text-white md:shadow-[0_6px_18px_var(--shade-08)]`}>
+      <aside className={`md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:flex-col md:rounded-r-2xl ${open ? "md:w-[17.6rem]" : "md:w-[4.5rem]"} md:bg-(--nav-bg) md:p-3 md:text-(--nav-fg) md:shadow-[0_6px_18px_var(--shade-08)]`}>
         {/* Fila del logo y el botón de contraer: solo en escritorio; en móvil el logo está en la barra superior. */}
         <div className={`hidden items-center justify-between gap-2 md:flex ${open ? "" : "md:flex-col"}`}>
           <div className="min-w-0">

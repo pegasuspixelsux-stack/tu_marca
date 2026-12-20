@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { ProductDetail } from "@/components/ProductDetail";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { seedProducts } from "@/data/products";
 import { seo } from "@/data/seo";
 
@@ -23,6 +24,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
+// El título y la descripción dependen del producto de la dirección (params): se resuelven al pedir la página.
+// Este marcador avisa a Next.js que eso es intencional y deja el resto de la página en el armazón estático.
+async function Connection() {
+  await connection();
+  return null;
+}
+
+function DynamicMarker() {
+  return (
+    <Suspense fallback={null}>
+      <Connection />
+    </Suspense>
+  );
+}
+
 export default function ProductPage() {
   return (
     <>
@@ -36,6 +52,7 @@ export default function ProductPage() {
           <Footer />
         </div>
       </Suspense>
+      <DynamicMarker />
     </>
   );
 }

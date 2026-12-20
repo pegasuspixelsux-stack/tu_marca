@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Store, UserRoundCheck, X } from "lucide-react";
@@ -33,11 +33,15 @@ export function LoginModal() {
   const [showAdmin, setShowAdmin] = useState(false);
   useModal(open, close, closeButton);
 
-  useEffect(() => {
-    if (!open) return;
-    setTab(loginTab);
-    setShowAdmin(loginTab === "admin");
-  }, [open, loginTab]);
+  // Al abrir (o al cambiar la pestaña pedida) se reinicia la vista; se ajusta durante el render, sin efecto.
+  const [shown, setShown] = useState({ open: false, loginTab });
+  if (shown.open !== open || shown.loginTab !== loginTab) {
+    setShown({ open, loginTab });
+    if (open) {
+      setTab(loginTab);
+      setShowAdmin(loginTab === "admin");
+    }
+  }
 
   if (!hydrated) return null;
 

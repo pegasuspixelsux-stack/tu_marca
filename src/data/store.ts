@@ -11,8 +11,8 @@ export const store = {
   ],
   phone: "099 000 000",
   email: "hola@supermercado.example",
-  /** Número en formato internacional (solo dígitos). Vacío: WhatsApp deja elegir el contacto. */
-  whatsapp: "",
+  /** Número en formato internacional (solo dígitos); aquí el mismo del teléfono (099 000 000) con el 598 de Uruguay. Vacío: WhatsApp deja elegir el contacto. */
+  whatsapp: "59899000000",
   /** Páginas de ejemplo: reemplazar por las cuentas reales de la tienda. */
   social: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/" },
   minimumOrder: 500,

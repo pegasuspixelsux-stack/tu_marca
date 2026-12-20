@@ -14,7 +14,7 @@ import { digits, money } from "@/lib/format";
 import { useBrand } from "@/context/StoreConfigContext";
 import { useCharges } from "@/lib/charges";
 import { orderTotal, whatsappUrl } from "@/lib/order";
-import { paymentMethods, type Order, type PaymentMethod } from "@/lib/types";
+import { isStaff, paymentMethods, type Order, type PaymentMethod } from "@/lib/types";
 import { Drawer } from "@/components/Drawer";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProductThumb } from "@/components/ProductThumb";
@@ -65,7 +65,7 @@ function CartContents({ onPlaced }: { onPlaced: (id: string) => void }) {
   const { session } = useAuth();
   const { close } = useUI();
   const { client, tierName } = useWholesale();
-  const customer = client ?? (session && session.role !== "Admin" ? session : null);
+  const customer = client ?? (session && !isStaff(session.role) ? session : null);
   const [form, setForm] = useState({ name: customer?.name ?? "", phone: customer?.phone ?? "", address: "", notes: "" });
   const [errors, setErrors] = useState<Partial<Record<"name" | "phone" | "address", string>>>({});
   const [placed, setPlaced] = useState<Order | null>(null);
@@ -261,6 +261,12 @@ function CartContents({ onPlaced }: { onPlaced: (id: string) => void }) {
             </div>
           </div>
         </fieldset>
+        {!customer && (
+          <p data-testid="weight-disclaimer" className="mb-4 rounded-lg bg-surface p-3 text-sm text-muted">
+            Los productos que se venden por peso pueden variar un poco. Un operador puede ajustar las cantidades al preparar tu pedido:
+            te avisamos por WhatsApp con el nuevo total y el cobro se hace sobre ese monto final.
+          </p>
+        )}
         </div>
       </div>
 
@@ -287,6 +293,7 @@ function CartContents({ onPlaced }: { onPlaced: (id: string) => void }) {
           <div className="price flex justify-between"><dt>Subtotal</dt><dd data-testid="subtotal">{money(subtotal)}</dd></div>
           {taxRate > 0 && <div className="price flex justify-between"><dt>IVA ({taxRate}%)</dt><dd data-testid="tax">{money(tax)}</dd></div>}
           <div className="price flex justify-between"><dt>Envío</dt><dd>{pickup ? "Retiro en el local" : delivery ? money(delivery) : "Gratis"}</dd></div>
+          <div className="price flex justify-between"><dt>Forma de pago</dt><dd data-testid="payment-type">{chosenPayment}</dd></div>
           <div className="price flex justify-between font-display text-xl font-medium"><dt>Total</dt><dd data-testid="total">{money(total)}</dd></div>
         </dl>
         <button type="submit" disabled={toMinimum > 0} className={`${primary} mt-2 w-full disabled:cursor-not-allowed disabled:bg-line disabled:text-muted`}>

@@ -5,7 +5,15 @@ export type OrderStatus = (typeof orderStatuses)[number];
 export const paymentMethods = ["Efectivo", "Tarjeta", "Cuenta corriente"] as const;
 export type PaymentMethod = (typeof paymentMethods)[number];
 
-export type OrderItem = { id: string; name: string; unit: string; price: number; quantity: number };
+export type OrderItem = {
+  id: string;
+  name: string;
+  unit: string;
+  price: number;
+  quantity: number;
+  /** Cantidad que pidió el cliente, si el operador la ajustó (productos por peso). */
+  orderedQuantity?: number;
+};
 
 export type Order = {
   id: string;
@@ -25,6 +33,14 @@ export type Order = {
   payment?: PaymentMethod;
   /** true cuando la tienda confirmó el pago. Ausente = pendiente. */
   paid?: boolean;
+  /** Monto cobrado al procesar el pago (el total final, ya ajustado). */
+  paidAmount?: number;
+  /** Presente si un operador ajustó cantidades o pesos; `notified`: se avisó al cliente. */
+  adjusted?: { at: string; note?: string; notified?: boolean };
+  /** El operador le pidió al cliente que confirme por WhatsApp. Es opcional: hasta que no se pide, el pedido sigue su curso normal. */
+  confirmationRequestedAt?: string;
+  /** El cliente aceptó el pedido ajustado (él mismo en Mis pedidos, o el operador al recibir su "CONFIRMO"). */
+  authorization?: { at: string; by: "cliente" | "operador" };
   status: OrderStatus;
   createdAt: string;
   /** "phone" si lo cargó una persona de la tienda a pedido del cliente. */
@@ -35,8 +51,12 @@ export type Order = {
   wholesale?: { clientId: string; name: string; level: number; tierName: string };
 };
 
-export const roles = ["Admin", "Cliente", "Mayorista"] as const;
+/** Personal de la tienda: entra al panel. Los mayoristas son clientes y no son usuarios del panel. */
+export const staffRoles = ["Admin", "Propietario", "Operador", "Chofer"] as const;
+export const clientRoles = ["Cliente", "Mayorista"] as const;
+export const roles = [...staffRoles, ...clientRoles] as const;
 export type Role = (typeof roles)[number];
+export const isStaff = (role: Role | undefined): boolean => role !== undefined && (staffRoles as readonly string[]).includes(role);
 
 export type User = {
   id: string;

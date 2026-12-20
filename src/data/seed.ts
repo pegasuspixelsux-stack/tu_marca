@@ -2,6 +2,9 @@ import type { Order, User } from "@/lib/types";
 
 export const seedUsers: User[] = [
   { id: "u-admin", name: "Admin Demo", phone: "099 000 000", email: "admin@demo.example", role: "Admin", active: true },
+  { id: "u-duena", name: "Propietaria Demo", phone: "099 000 010", email: "propietaria@demo.example", role: "Propietario", active: true },
+  { id: "u-operador", name: "Operador Demo", phone: "099 000 011", email: "operador@demo.example", role: "Operador", active: true },
+  { id: "u-chofer", name: "Chofer Demo", phone: "099 000 012", email: "chofer@demo.example", role: "Chofer", active: true },
   { id: "u-ana", name: "Ana Ejemplo", phone: "099 000 001", role: "Cliente", pin: "1234", active: true },
   { id: "u-kiosco", name: "Kiosco La Prueba", phone: "099 000 002", role: "Mayorista", pin: "1234", active: true },
   { id: "u-bruno", name: "Bruno Muestra", phone: "099 000 003", role: "Cliente", pin: "1234", active: false },

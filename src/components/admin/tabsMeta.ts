@@ -3,7 +3,7 @@ import { BadgePercent, ChartColumn, Columns3, Megaphone, Package, Palette, Recei
 /** Secciones del panel: se usan en el menú lateral y en el menú móvil. */
 export const adminTabs = [
   { id: "orders", label: "Pedidos", icon: ReceiptText },
-  { id: "pipeline", label: "Pipeline", icon: Columns3 },
+  { id: "pipeline", label: "Seguimiento", icon: Columns3 },
   { id: "fleet", label: "Reparto", icon: Truck },
   { id: "products", label: "Productos", icon: Package },
   { id: "users", label: "Usuarios", icon: Users },

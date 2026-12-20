@@ -1,7 +1,8 @@
 "use client";
 
+import { isStaff } from "@/lib/types";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { House, LayoutGrid, ReceiptText, Search, UserRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
@@ -11,10 +12,9 @@ const tab = "press flex h-16 rounded-xl flex-col items-center justify-center gap
 
 export function BottomNav() {
   const pathname = usePathname();
-  const router = useRouter();
   const { session } = useAuth();
   const { openLogin } = useUI();
-  const admin = session?.role === "Admin";
+  const admin = isStaff(session?.role);
   const tone = (active: boolean) => `${tab} relative ${active ? "text-secondary" : "text-muted"} ${active ? "after:absolute after:top-0 after:h-1 after:w-8 after:rounded-b-full after:bg-primary [&_svg]:text-primary" : ""}`;
   const current = (active: boolean) => (active ? ("page" as const) : undefined);
 

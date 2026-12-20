@@ -56,7 +56,6 @@ export function PromoBanner({ onShop }: { onShop: (category: Category) => void }
     if (touching || count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => goTo((slide + 1) % count), INTERVAL);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slide, touching, count]);
 
   useEffect(() => {

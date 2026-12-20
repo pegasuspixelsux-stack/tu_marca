@@ -14,7 +14,7 @@ test("pipeline: recibidos, confirmados, en camino y completados", async ({ page,
   await expect(page.getByText("Total Ventas")).toBeVisible();
   await expect(page.getByTestId(/^order-SD-/).first()).toBeVisible();
 
-  await nav.getByRole("link", { name: "Pipeline" }).click();
+  await nav.getByRole("link", { name: "Seguimiento" }).click();
   for (const name of ["Recibidos", "Confirmados", "En camino", "Completados"]) await expect(page.getByRole("region", { name, exact: true })).toBeVisible();
 
   // Un pedido recibido avanza etapa por etapa hasta completarse.

@@ -1,5 +1,6 @@
 "use client";
 
+import { isStaff } from "@/lib/types";
 import { Suspense, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -32,9 +33,9 @@ function LoginTrigger() {
   const asked = params.has("ingresar");
   useEffect(() => {
     if (!asked || !ready) return;
-    if (session?.role !== "Admin") openLogin(params.get("ingresar") === "admin" ? "admin" : "cliente");
+    if (!isStaff(session?.role)) openLogin(params.get("ingresar") === "admin" ? "admin" : "cliente");
     router.replace(pathname);
-  }, [asked, ready, session, openLogin, router, pathname]);
+  }, [asked, ready, session, openLogin, router, pathname, params]);
   return null;
 }
 

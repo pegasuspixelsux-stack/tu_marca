@@ -1,19 +1,20 @@
 "use client";
 
+import { isStaff } from "@/lib/types";
 import Link from "next/link";
 import { LoginLink } from "@/components/LoginLink";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
 import { digits, money, when } from "@/lib/format";
-import { orderTotal } from "@/lib/order";
+import { awaitingAuthorization, confirmUrl, orderTotal } from "@/lib/order";
 import { StatusBadge } from "@/components/StatusBadge";
 import { WholesaleReport } from "@/components/WholesaleReport";
 
 export function MyOrders() {
   const { session, ready } = useAuth();
-  const { orders, ownOrderIds } = useData();
+  const { orders, ownOrderIds, authorizeOrder } = useData();
   const mine = orders.filter(
-    (o) => ownOrderIds.includes(o.id) || (session && session.role !== "Admin" && digits(o.phone) === digits(session.phone)),
+    (o) => ownOrderIds.includes(o.id) || (session && !isStaff(session.role) && digits(o.phone) === digits(session.phone)),
   );
 
   return (
@@ -40,6 +41,17 @@ export function MyOrders() {
               {o.wholesale && <p className="text-sm text-secondary">Precios {o.wholesale.tierName}</p>}
               <p className="mt-2">{o.items.map((i) => `${i.quantity} x ${i.name}`).join(", ")}</p>
               <p className="price mt-2 text-xl">{money(orderTotal(o))}</p>
+              {o.payment && <p className="text-sm text-muted">Pago: {o.payment}{o.paid ? ", cobrado" : ""}</p>}
+              {awaitingAuthorization(o) && (
+                <div className="mt-3 rounded-lg bg-[#fef9c3] p-3 text-[#713f12]">
+                  <p className="font-semibold">La tienda te pide confirmar tu pedido</p>
+                  <p className="text-sm">{o.adjusted ? "Algunos productos por peso cambiaron. " : ""}Autorizá el total para que lo preparemos.</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => authorizeOrder(o.id, "cliente")} className="press min-h-11 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white hover:brightness-95">Autorizar pedido</button>
+                    <a href={confirmUrl(o)} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-black">Confirmar por WhatsApp</a>
+                  </div>
+                </div>
+              )}
             </li>
           ))}
         </ul>

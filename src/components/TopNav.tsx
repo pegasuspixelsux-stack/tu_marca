@@ -1,5 +1,6 @@
 "use client";
 
+import { isStaff } from "@/lib/types";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -51,8 +52,14 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
   };
 
   return (
-    <header data-scrolled={scrolled} data-home={home} className="topbar sticky top-0 z-30 border-y border-current/15">
-      <div className={`mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-2 px-4 ${dashboard ? "md:grid md:grid-cols-[1fr_auto_1fr]" : ""}`}>
+    <header
+      data-scrolled={scrolled}
+      data-home={home}
+      // En el panel la barra superior es blanca (el menú lateral lleva el color de la configuración).
+      style={dashboard ? ({ "--nav-bg": "#ffffff", "--nav-fg": "#000000" } as React.CSSProperties) : undefined}
+      className="topbar sticky top-0 z-30 border-y border-current/15"
+    >
+      <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-2 px-4">
         <div className={dashboard ? "flex items-center md:min-w-0" : ""}>
           <div className={dashboard ? "md:hidden" : ""}><Logo compact text="Tu marca" /></div>
           {dashboard && session && (
@@ -61,8 +68,8 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
             </p>
           )}
         </div>
-        <SearchBar value={query} onChange={onSearch} className="mx-2 hidden max-w-xl min-w-0 flex-1 md:block" />
-        <div className="flex items-center gap-1 md:justify-self-end">
+        {!dashboard && <SearchBar value={query} onChange={onSearch} className="mx-2 hidden max-w-xl min-w-0 flex-1 md:block" />}
+        <div className="flex items-center gap-1">
           {session && !dashboard && (
             <p className="mr-1 hidden max-w-40 truncate text-sm md:block" title={session.name}>
               Hola, <span className="font-medium">{session.name.split(" ")[0]}</span>
@@ -71,8 +78,8 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
           <AccessMenu />
           {session && (
             <Link
-              href={session.role === "Admin" ? "/dashboard" : "/pedidos"}
-              aria-label={session.role === "Admin" ? "Panel Admin" : "Mis pedidos"}
+              href={isStaff(session.role) ? "/dashboard" : "/pedidos"}
+              aria-label={isStaff(session.role) ? "Panel" : "Mis pedidos"}
               className="press hidden size-11 place-items-center rounded-xl hover:bg-current/10 md:grid"
             >
               <UserRound aria-hidden className="size-6" />
@@ -83,9 +90,9 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
               <Heart aria-hidden className="size-6" />
             </Link>
           )}
-          <button type="button" onClick={() => searchModal.set(true)} aria-label="Buscar productos" className="press grid size-11 place-items-center rounded-xl hover:bg-current/10 md:hidden">
+          {!dashboard && <button type="button" onClick={() => searchModal.set(true)} aria-label="Buscar productos" className="press grid size-11 place-items-center rounded-xl hover:bg-current/10 md:hidden">
             <Search aria-hidden className="size-6" />
-          </button>
+          </button>}
           <button
             type="button"
             onClick={openCart}
@@ -133,6 +140,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
           </button>
         </div>
       </Modal>
+      {!dashboard && (
       <div className="border-t border-black/10 bg-white text-black">
       <nav aria-label="Categorías" className="no-scrollbar mx-auto flex h-[45px] max-w-[1440px] items-center gap-1 overflow-x-auto px-4 pb-[5px]">
         <button
@@ -157,6 +165,7 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
         ))}
       </nav>
       </div>
+      )}
     </header>
   );
 }

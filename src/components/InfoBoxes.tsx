@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Store, Truck } from "lucide-react";
+import { MessageCircle, Store, Truck } from "lucide-react";
 import { useUI } from "@/context/UIContext";
+import { store } from "@/data/store";
 import { useCharges } from "@/lib/charges";
 import { money } from "@/lib/format";
 
@@ -19,21 +20,41 @@ function Background({ src }: { src: string }) {
 
 /** Dos tarjetas grandes bajo los destacados: envío y compra mayorista. Toda la tarjeta es el enlace. */
 export function InfoBoxes() {
-  const { deliveryFee, freeDeliveryFrom } = useCharges();
+  const { deliveryFee, freeDeliveryFrom, taxRate } = useCharges();
   const { openRequest } = useUI();
   return (
     <section aria-label="Envíos y mayoristas" className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
-      <a href="#preguntas" className={card}>
+      <div className={card}>
+        <a href="#preguntas" aria-label="Ver preguntas frecuentes sobre envíos" className="absolute inset-0 z-[1]" />
         <Background src="/backgrounds/mercado.jpg" />
         <Truck aria-hidden className="size-10 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="font-bold uppercase tracking-tight text-xl text-white">Envío a domicilio</h2>
-          <p className="mt-2 text-white/90">
-            Te lo llevamos en el día.
-            {deliveryFee > 0 && freeDeliveryFrom > 0 && <> Envío gratis desde {money(freeDeliveryFrom)}.</>}
-          </p>
+          <p className="mt-2 text-white/90">Te lo llevamos en el día.</p>
+          {/* Costos tomados de la configuración del panel (los mismos que usa el carrito). */}
+          <ul className="mt-3 space-y-1 text-sm text-white/90">
+            <li>
+              Costo de envío:{" "}
+              <span className="font-semibold text-white">{deliveryFee > 0 ? money(deliveryFee) : "gratis"}</span>
+              {deliveryFee > 0 && freeDeliveryFrom > 0 && <> · gratis desde {money(freeDeliveryFrom)}</>}
+            </li>
+            {taxRate > 0 && (
+              <li>
+                IVA: <span className="font-semibold text-white">{taxRate} %</span> sobre los productos
+              </li>
+            )}
+          </ul>
+          <a
+            href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent("Hola, quiero consultar por un envío a domicilio.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press relative z-10 mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-black hover:bg-brand-light"
+          >
+            <MessageCircle aria-hidden className="size-4" />
+            Consultar por WhatsApp
+          </a>
         </div>
-      </a>
+      </div>
       <button type="button" onClick={openRequest} className={card}>
         <Background src="/backgrounds/reparto.jpg" />
         <Store aria-hidden className="size-10 shrink-0" />

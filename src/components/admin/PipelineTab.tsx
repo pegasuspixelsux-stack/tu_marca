@@ -3,17 +3,18 @@
 import { ArrowRight, X } from "lucide-react";
 import { useData } from "@/context/DataContext";
 import { money, when } from "@/lib/format";
-import { orderTotal } from "@/lib/order";
+import { awaitingAuthorization, orderTotal } from "@/lib/order";
 import { driversStore } from "@/lib/fleet";
 import type { Order, OrderStatus } from "@/lib/types";
 import { TabHeader } from "@/components/admin/ui";
 
 /** Etapas del recorrido de un pedido, de que entra a que se entrega. */
-const stages: { status: OrderStatus; title: string; next?: { status: OrderStatus; action: string } }[] = [
-  { status: "Pendiente", title: "Recibidos", next: { status: "Preparando", action: "Confirmar" } },
-  { status: "Preparando", title: "Confirmados", next: { status: "En Camino", action: "Enviar" } },
-  { status: "En Camino", title: "En camino", next: { status: "Entregado", action: "Marcar entregado" } },
-  { status: "Entregado", title: "Completados" },
+/** `accent`: rojo para lo nuevo (urgente), amarillo para lo que falta completar y verde para lo completado. */
+const stages: { status: OrderStatus; title: string; accent: string; next?: { status: OrderStatus; action: string; button: string } }[] = [
+  { status: "Pendiente", title: "Recibidos", accent: "border-t-[#dc2626]", next: { status: "Preparando", action: "Confirmar", button: "bg-[#facc15] text-black" } },
+  { status: "Preparando", title: "Confirmados", accent: "border-t-[#eab308]", next: { status: "En Camino", action: "Enviar", button: "bg-[#f59e0b] text-black" } },
+  { status: "En Camino", title: "En camino", accent: "border-t-[#d97706]", next: { status: "Entregado", action: "Marcar entregado", button: "bg-[#16a34a] text-white" } },
+  { status: "Entregado", title: "Completados", accent: "border-t-[#16a34a]" },
 ];
 
 const COMPLETED_SHOWN = 8;
@@ -29,6 +30,7 @@ function Card({ order, stage }: { order: Order; stage: (typeof stages)[number] }
         <p className="price">{money(orderTotal(order))}</p>
       </div>
       <p className="truncate">{order.customer}</p>
+      <p className="truncate text-sm text-muted">Pago: {order.payment ?? "Sin definir"}{order.paid ? ", cobrado" : ""}</p>
       {order.wholesale && <p className="truncate text-sm text-secondary">Mayorista{order.channel === "phone" ? ", por teléfono" : ""}</p>}
       <p className="text-sm text-muted">{units} {units === 1 ? "producto" : "productos"}, {when(order.createdAt)}</p>
       {(order.status === "Preparando" || order.status === "En Camino") && (
@@ -47,8 +49,10 @@ function Card({ order, stage }: { order: Order; stage: (typeof stages)[number] }
           {stage.next && (
             <button
               type="button"
+              disabled={awaitingAuthorization(order)}
+              title={awaitingAuthorization(order) ? "Falta la autorización del cliente" : undefined}
               onClick={() => setStatus(order.id, stage.next!.status)}
-              className="press flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-(--brand-deep) px-3 text-sm text-white hover:brightness-110"
+              className={`press flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 ${stage.next.button}`}
             >
               {stage.next.action} <ArrowRight aria-hidden className="size-4" />
               <span className="sr-only">el pedido {order.id}</span>
@@ -58,7 +62,7 @@ function Card({ order, stage }: { order: Order; stage: (typeof stages)[number] }
             type="button"
             onClick={() => setStatus(order.id, "Cancelado")}
             aria-label={`Cancelar pedido ${order.id}`}
-            className="press grid size-11 shrink-0 place-items-center rounded-xl box text-danger"
+            className="press grid size-11 shrink-0 place-items-center rounded-xl bg-[#dc2626] text-white hover:brightness-95"
           >
             <X aria-hidden className="size-4" />
           </button>
@@ -75,13 +79,13 @@ export function PipelineTab() {
 
   return (
     <section>
-      <TabHeader title="Pipeline de pedidos" />
+      <TabHeader title="Seguimiento de pedidos" />
       <div className="grid items-start gap-4 md:grid-cols-2 min-[85rem]:grid-cols-4">
         {stages.map((stage) => {
           const list = orders.filter((o) => o.status === stage.status).sort(byDate);
           const shown = stage.status === "Entregado" ? list.slice(0, COMPLETED_SHOWN) : list;
           return (
-            <section key={stage.status} aria-label={stage.title} className="min-w-0 rounded-2xl bg-surface p-3">
+            <section key={stage.status} aria-label={stage.title} className={`min-w-0 rounded-2xl border-t-4 bg-surface p-3 ${stage.accent}`}>
               <h3 className="mb-2 flex items-center justify-between font-display text-lg font-medium">
                 {stage.title}
                 <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-normal tabular-nums" aria-label={`${list.length} pedidos`}>{list.length}</span>
