@@ -22,7 +22,7 @@ const tabs: { id: LoginTab; label: string }[] = [
 
 /**
  * Una sola ventana para entrar: cada visitante es invitado, mayorista o personal de la tienda.
- * La pestaña "Administración" queda oculta hasta pedirla (o hasta llegar desde el panel).
+ * La pestaña "Administración" solo aparece al entrar por el enlace del pie de página (o desde el panel).
  */
 export function LoginModal() {
   const { panel, close, loginTab } = useUI();
@@ -83,7 +83,7 @@ export function LoginModal() {
 
             <div role="tabpanel" id={`login-panel-${tab}`} aria-labelledby={showAdmin ? `login-tab-${tab}` : undefined} className="mt-5">
               {tab === "cliente" ? (
-                <ClientPanel onShowAdmin={() => { setShowAdmin(true); setTab("admin"); }} />
+                <ClientPanel />
               ) : (
                 <>
                   <p className="mb-4 text-muted">Para administradores y personal de la tienda.</p>
@@ -100,7 +100,7 @@ export function LoginModal() {
   );
 }
 
-function ClientPanel({ onShowAdmin }: { onShowAdmin: () => void }) {
+function ClientPanel() {
   const { close, openRequest } = useUI();
   const { signInCustomer } = useAuth();
   const [phone, setPhone] = useState("");
@@ -165,7 +165,6 @@ function ClientPanel({ onShowAdmin }: { onShowAdmin: () => void }) {
       <p className="mt-3 text-sm">
         ¿Todavía no tenés cuenta? <button type="button" onClick={openRequest} className="min-h-11 text-secondary underline underline-offset-4">Solicitá una cuenta mayorista</button>
       </p>
-      <button type="button" onClick={onShowAdmin} className="mt-1 min-h-11 text-sm text-muted underline underline-offset-4">Acceso del personal</button>
     </>
   );
 }

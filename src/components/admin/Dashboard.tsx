@@ -51,7 +51,7 @@ export function Dashboard() {
             {/* En móvil la barra superior ya muestra el logo. */}
             <Link href="/" className="hidden min-h-11 items-center gap-2 md:flex">
               <BrandIcon />
-              <span className={`font-display text-[1.05rem] font-medium whitespace-nowrap ${open ? "" : "md:sr-only"}`}>Tu marca</span>
+              <span className={`font-display text-[17px] font-medium whitespace-nowrap ${open ? "" : "md:sr-only"}`}>Tu marca</span>
             </Link>
             
           </div>

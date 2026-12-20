@@ -13,12 +13,12 @@ const PAGE_SIZES = [24, 48, 72, 96];
 
 const gridClass = "grid-cols-2 md:grid-cols-3 tl:grid-cols-4 lg:grid-cols-5 lp:grid-cols-6";
 
-export function Catalog({ query, category, onReset }: { query: string; category: Filter; onReset: () => void }) {
+export function Catalog({ query, category, onReset }: { query: string; category: Filter | "Ofertas"; onReset: () => void }) {
   const { products } = useCatalog();
   const { client, tierName, signOut } = useWholesale();
   const q = normalize(query);
   const visible = products.filter(
-    (p) => (category === "Todos" || p.category === category) && (!q || normalize(`${p.name} ${p.category}`).includes(q)),
+    (p) => (category === "Todos" || (category === "Ofertas" ? p.was !== undefined : p.category === category)) && (!q || normalize(`${p.name} ${p.category}`).includes(q)),
   );
   // La página vale solo para el filtro con el que se eligió: al cambiarlo se vuelve a la 1.
   const filter = `${category}|${q}`;
@@ -43,7 +43,7 @@ export function Catalog({ query, category, onReset }: { query: string; category:
       )}
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
-          <h2 id="catalogo-titulo" className="font-bold uppercase tracking-tight text-lg leading-tight">
+          <h2 id="catalogo-titulo" className="font-bold uppercase tracking-tight text-xl md:text-2xl leading-tight">
             {category === "Todos" ? "Nuestros productos" : category}
           </h2>
           <p role="status" className="text-sm text-muted">{visible.length} {visible.length === 1 ? "producto" : "productos"}</p>

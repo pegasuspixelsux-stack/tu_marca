@@ -11,14 +11,14 @@ import type { Filter } from "@/components/Storefront";
 export function CatalogPage() {
   const params = useSearchParams();
   const query = searchQuery.useValue();
-  const category = categoryFilter.useValue() as Filter;
+  const category = categoryFilter.useValue() as Filter | "Ofertas";
 
   // Solo al entrar: una dirección sin filtros muestra todo; con filtros, los carga.
   // (Si el visitante ya escribió en el buscador del encabezado, se respeta lo que escribió.)
   useEffect(() => {
     const q = params.get("q") ?? "";
     const wanted = params.get("categoria") ?? "";
-    const cat = (categories as readonly string[]).includes(wanted) ? wanted : "Todos";
+    const cat = wanted === "Ofertas" || (categories as readonly string[]).includes(wanted) ? wanted : "Todos";
     if (!q && cat === "Todos") {
       searchQuery.set("");
       categoryFilter.set("Todos");
@@ -35,7 +35,7 @@ export function CatalogPage() {
   };
 
   return (
-    <div className="min-h-[70dvh] bg-surface">
+    <div className="min-h-[70dvh] bg-page">
       <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-4 md:pt-8">
         <h1 className="mb-1 text-xl font-bold tracking-tight uppercase md:text-2xl">Catálogo</h1>
         <Catalog

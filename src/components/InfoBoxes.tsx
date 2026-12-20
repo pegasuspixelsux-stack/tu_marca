@@ -6,7 +6,7 @@ import { useUI } from "@/context/UIContext";
 import { useCharges } from "@/lib/charges";
 import { money } from "@/lib/format";
 
-const card = "press relative isolate flex min-h-40 items-center gap-4 overflow-hidden rounded-lg bg-black p-6 text-left text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.5)] md:gap-6 md:p-8";
+const card = "press relative isolate flex min-h-44 items-center gap-4 overflow-hidden rounded-lg bg-black p-7 text-left text-white md:gap-6 md:p-10";
 
 function Background({ src }: { src: string }) {
   return (
@@ -22,7 +22,7 @@ export function InfoBoxes() {
   const { deliveryFee, freeDeliveryFrom } = useCharges();
   const { openRequest } = useUI();
   return (
-    <section aria-label="Envíos y mayoristas" className="mt-10 grid gap-3 md:grid-cols-2 md:gap-4">
+    <section aria-label="Envíos y mayoristas" className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
       <a href="#preguntas" className={card}>
         <Background src="/backgrounds/mercado.jpg" />
         <Truck aria-hidden className="size-10 shrink-0" />

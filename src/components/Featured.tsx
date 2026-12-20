@@ -10,7 +10,7 @@ import { ProductCard } from "@/components/ProductCard";
 const INTERVAL = 5000;
 
 /** Carrusel de productos: 2,5 columnas en móvil, 3,5 en tablet, 4,5, 5,5 y 6,5 al crecer la pantalla. Solo avanza solo si `auto`. */
-export function ProductScroller({ id, title, items, auto = false, flat = false }: { id: string; title: string; items: Product[]; auto?: boolean; flat?: boolean }) {
+export function ProductScroller({ id, title, items, auto = false }: { id: string; title: string; items: Product[]; auto?: boolean }) {
   const track = useRef<HTMLUListElement>(null);
   const [held, setHeld] = useState(false);
 
@@ -36,14 +36,14 @@ export function ProductScroller({ id, title, items, auto = false, flat = false }
       id={id}
       aria-roledescription="carrusel"
       aria-labelledby={`${id}-titulo`}
-      className="mt-10"
+      className="mt-14 md:mt-20"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      <div className="mb-3 flex items-center justify-between">
-        <h2 id={`${id}-titulo`} className="font-bold uppercase tracking-tight text-lg">{title}</h2>
+      <div className="mb-4 flex items-center justify-between md:mb-6">
+        <h2 id={`${id}-titulo`} className="font-bold uppercase tracking-tight text-xl md:text-2xl">{title}</h2>
         <div className="flex items-center gap-1">
           <Link href="/catalogo" className="mr-1 text-sm font-semibold text-secondary underline underline-offset-4">Ver todo</Link>
           <button type="button" aria-label="Anteriores" onClick={() => step(-1)} className="press grid size-9 place-items-center rounded-full text-black/35 hover:bg-black/5 hover:text-black focus-visible:text-black">
@@ -56,10 +56,10 @@ export function ProductScroller({ id, title, items, auto = false, flat = false }
       </div>
       <ul
         ref={track}
-        className={`no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto [&>li]:w-[calc((100%-24px)/2.5)] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[calc((100%-36px)/3.5)] tl:[&>li]:w-[calc((100%-48px)/4.5)] lg:[&>li]:w-[calc((100%-60px)/5.5)] lp:[&>li]:w-[calc((100%-72px)/6.5)] ${flat ? "[&>li]:shadow-none" : ""}`}
+        className={`no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto [&>li]:w-[calc((100%-24px)/2.5)] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[calc((100%-36px)/3.5)] tl:[&>li]:w-[calc((100%-48px)/4.5)] lg:[&>li]:w-[calc((100%-60px)/5.5)] lp:[&>li]:w-[calc((100%-60px)/5.5)] [&>li]:shadow-none`}
       >
         {items.map((p) => (
-          <ProductCard key={p.id} product={p} view="grid" hideArrow toCatalog />
+          <ProductCard key={p.id} product={p} view="grid" hideArrow buyButton />
         ))}
       </ul>
     </section>
@@ -72,7 +72,7 @@ const inStock = (products: Product[]) => products.filter((p) => p.inStock);
 export function Featured() {
   const { products } = useCatalog();
   const items = [...inStock(products)].sort((a, b) => Number(!!b.was) - Number(!!a.was)).slice(0, 18);
-  return <ProductScroller id="destacados" title="Destacados" items={items} auto flat />;
+  return <ProductScroller id="destacados" title="Destacados" items={items} auto />;
 }
 
 /** Sin datos de ventas todavía: se toma un producto de cada dos del catálogo. */

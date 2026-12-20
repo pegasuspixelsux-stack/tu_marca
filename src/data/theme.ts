@@ -4,8 +4,8 @@
  * El color del texto se elige solo (blanco sobre fondos oscuros, negro sobre claros).
  */
 export const chrome: { nav: string; footer: string } = {
-  nav: "white",
-  footer: "white",
+  nav: "#0b1a3d",
+  footer: "#0b1a3d",
 };
 
 const named: Record<string, string> = { black: "#000000", white: "#ffffff" };

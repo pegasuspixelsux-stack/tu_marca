@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Heart, LogOut, Menu, Search, ShoppingCart, UserRound } from "lucide-react";
+import { Heart, LogOut, Menu, Search, ShoppingCart, Tag, UserRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useUI } from "@/context/UIContext";
@@ -133,15 +133,24 @@ export function TopNav({ home = false, dashboard = false }: { home?: boolean; da
           </button>
         </div>
       </Modal>
-      <div className="border-t border-current/20">
+      <div className="border-t border-black/10 bg-white text-black">
       <nav aria-label="Categorías" className="no-scrollbar mx-auto flex h-[45px] max-w-[1440px] items-center gap-1 overflow-x-auto px-4 pb-[5px]">
+        <button
+          type="button"
+          aria-pressed={inCatalog && chosen === "Ofertas"}
+          onClick={() => pick("Ofertas")}
+          className="press mr-2 flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand-dark px-3 text-sm font-bold tracking-tight whitespace-nowrap text-white uppercase aria-pressed:bg-black"
+        >
+          <Tag aria-hidden className="size-4" />
+          Ofertas
+        </button>
         {["Todos", ...categories].map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={inCatalog && chosen === c}
             onClick={() => pick(c)}
-            className="press h-full shrink-0 px-3 text-sm font-medium whitespace-nowrap text-current/70 underline-offset-[10px] hover:text-current aria-pressed:font-bold aria-pressed:text-current aria-pressed:underline aria-pressed:decoration-current aria-pressed:decoration-2"
+            className="press h-full shrink-0 px-3 text-sm font-medium whitespace-nowrap text-current/80 underline-offset-[10px] hover:text-current aria-pressed:font-bold aria-pressed:text-current aria-pressed:underline aria-pressed:decoration-current aria-pressed:decoration-2"
           >
             {c}
           </button>

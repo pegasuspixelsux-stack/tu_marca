@@ -15,7 +15,7 @@ const fonts = [
   { role: "Títulos", family: "Poppins", weight: "Negrita 700", cls: "font-title font-bold uppercase tracking-tight text-xl", sample: "Destacados · Comprar por categoría", token: "font-title" },
   { role: "Tarjetas", family: "Inter", weight: "Seminegrita 600", cls: "font-card font-semibold text-base", sample: "Manzana roja · 1 kg · $ 120", token: "font-card" },
   { role: "Cuerpo", family: "Inter", weight: "Normal 400", cls: "font-body text-base", sample: "Te lo llevamos en el día. Precios especiales para comercios y empresas.", token: "font-body" },
-  { role: "Resto del texto", family: "Inter", weight: "Medio 500", cls: "font-ui font-medium text-sm", sample: "Botones, etiquetas, menús, campos y avisos", token: "font-ui" },
+  { role: "Resto del texto", family: "DM Sans", weight: "Medio 500", cls: "font-ui font-medium text-sm", sample: "Menú, botones, etiquetas, campos y texto pequeño", token: "font-ui" },
 ];
 
 function Swatch({ name, hex, token, cls, uses }: (typeof base)[number]) {

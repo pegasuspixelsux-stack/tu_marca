@@ -38,6 +38,8 @@
   --color-on-primary: var(--white);
   --color-secondary: var(--brand-deep);
   --color-surface: var(--bg-soft-tint);
+  /* Fondo de las páginas con tarjetas de producto: gris claro neutro. */
+  --color-page: #eceef1;
   --color-line: var(--border-soft);
   --color-ink: var(--text-primary);
   --color-muted: var(--text-muted);
@@ -54,7 +56,7 @@
   --font-title: var(--font-poppins), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-card: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: var(--font-dm), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: var(--font-body);
   --font-display: var(--font-title);
 }
@@ -102,6 +104,10 @@ body {
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-optical-sizing: auto;
+  /* Bordes de letra nítidos: sin suavizado raro ni ajustes de espaciado por tamaño. */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   accent-color: var(--brand-deep);
   caret-color: var(--brand-deep);
@@ -120,21 +126,26 @@ body {
   }
   body,
   p, a, li, dt, dd, label, legend, summary, button, input, select, textarea {
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
   /* Títulos: Poppins en negrita. */
   h1, h2, h3 {
     font-family: var(--font-title);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
-  /* Resto del texto (botones, etiquetas, campos): Inter 500. */
+  /* Resto del texto (menú, botones, etiquetas, campos y texto pequeño): DM Sans. */
   button, label, legend, summary, input, select, textarea {
     font-family: var(--font-ui);
   }
   button, label, legend, summary {
     font-weight: 500;
+  }
+  /* Texto pequeño: misma familia que el menú, con un poco más de aire entre letras para leerse mejor. */
+  .text-xs, .text-sm {
+    font-family: var(--font-ui);
+    letter-spacing: 0;
   }
   h1, h2 {
     color: var(--text-primary);

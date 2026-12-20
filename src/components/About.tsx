@@ -2,9 +2,9 @@ import Image from "next/image";
 
 export function About() {
   return (
-    <section id="nosotros" aria-labelledby="nosotros-titulo" className="max-md:mt-2 md:mt-20 lg:mt-28 grid grid-cols-1 gap-8 md:mx-auto md:max-w-[1200px] md:grid-cols-2 md:items-center">
+    <section id="nosotros" aria-labelledby="nosotros-titulo" className="max-md:mt-2 grid grid-cols-1 gap-8 md:mx-auto md:max-w-[1200px] md:grid-cols-2 md:items-center">
       <div className="max-w-prose space-y-3">
-        <h2 id="nosotros-titulo" className="font-bold uppercase tracking-tight text-lg max-md:hidden">Sobre Nosotros</h2>
+        <h2 id="nosotros-titulo" className="font-bold uppercase tracking-tight text-xl md:text-2xl max-md:hidden">Sobre Nosotros</h2>
         <p>Empezamos como un almacén de esquina. Crecimos sin dejar de saludar por el nombre a quien entra.</p>
         <p>Compramos frutas, verduras, huevos y panificados a proveedores de la zona, para que viajen menos y duren más en tu cocina.</p>
         <p>Cada mañana revisamos la góndola de frescos y retiramos todo lo que no compraríamos para nuestra propia casa.</p>

@@ -3,26 +3,25 @@
 import Link from "next/link";
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, Minus, Plus, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useWholesale } from "@/context/WholesaleContext";
 import type { Product } from "@/data/products";
 import { money } from "@/lib/format";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import { catalogUrl } from "@/lib/searchQuery";
 import { ProductThumb } from "@/components/ProductThumb";
 
 export type View = "list" | "grid" | "large";
 
 /** Etiqueta de frescura: derivada de los datos actuales, sin campo nuevo guardado. */
 export const freshness = (p: Product) =>
-  p.category === "Frutas y Verduras" ? "Fresco" : ["huevos", "yogur"].includes(p.id) ? "Natural" : null;
+  p.category === "Frutas y Verduras" ? "Fresco" : null;
 
 const spring = { type: "spring", duration: 0.4, bounce: 0 } as const;
 
 // forwardRef: AnimatePresence "popLayout" mide el nodo que sale.
-export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: View; eager?: boolean; hideArrow?: boolean; toCatalog?: boolean }>(
-  function ProductCard({ product, view, eager, hideArrow, toCatalog }, ref) {
+export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: View; eager?: boolean; hideArrow?: boolean; buyButton?: boolean }>(
+  function ProductCard({ product, view, eager, hideArrow, buyButton }, ref) {
     const { add, setQuantity, lines } = useCart();
     const { client, priceOf } = useWholesale();
     const price = priceOf(product);
@@ -32,8 +31,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
     const quantity = lines.find((l) => l.key === product.id)?.quantity ?? 0;
     const list = view === "list";
     const label = freshness(product);
-    // En la portada las tarjetas llevan al catálogo (con el producto buscado), que es donde se hacen los pedidos.
-    const href = toCatalog ? catalogUrl(product.name, "Todos") : `/producto/${product.id}`;
+    const href = `/producto/${product.id}`;
 
     // Señal visual: toda la tarjeta es el enlace.
     const arrow = (
@@ -59,7 +57,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
         )}
         {!list && (
           <div className="absolute top-2 right-2 z-10 flex gap-1">
-            {!toCatalog && <FavoriteButton productKey={product.id} name={product.name} quantity={quantity || 1} />}
+            <FavoriteButton productKey={product.id} name={product.name} quantity={quantity || 1} />
             {!hideArrow && arrow}
           </div>
         )}
@@ -74,7 +72,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
         <div className={`flex min-w-0 flex-1 ${list ? "items-center gap-2" : "grid grid-cols-[minmax(0,1fr)_auto] content-between gap-x-2 gap-y-1.5 p-2"}`}>
           {!list && (
             <div className="col-span-2 flex items-baseline justify-between gap-2">
-              <h3 className={`min-w-0 truncate font-card font-semibold leading-snug ${view === "large" ? "text-xl" : "text-[0.95rem]"}`} title={product.name}>
+              <h3 className={`min-w-0 truncate font-card font-semibold leading-snug ${view === "large" ? "text-xl" : "text-[15px]"}`} title={product.name}>
                 {product.name}
               </h3>
               {struck !== undefined && (
@@ -87,14 +85,14 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
           )}
           <motion.div layout="position" transition={spring} className="min-w-0 flex-1 self-end">
             {list && (
-              <h3 className="font-card text-[0.95rem] font-semibold leading-snug">{product.name}</h3>
+              <h3 className="font-card text-[15px] font-semibold leading-snug">{product.name}</h3>
             )}
             <p className="text-sm text-muted">{product.unit}</p>
             {list && <Price struck={struck} value={price.finalPrice} wholesale={Boolean(client)} />}
           </motion.div>
           {!list && (
             <motion.div layout="position" transition={spring} className="text-right [&_s]:mr-0 [&_s]:mb-0.5 [&_s]:block">
-              <Price value={price.finalPrice} wholesale={Boolean(client)} large={view === "large"} />
+              <Price value={price.finalPrice} wholesale={Boolean(client)} large={view === "large"} matchTitle />
               {client && price.hasDiscount && (
                 <span className="mt-1 block w-fit rounded-2xl box bg-surface px-2 py-0.5 text-xs text-secondary ml-auto">
                   −{Math.round((1 - price.finalPrice / price.retailPrice) * 100)}% Nivel {client.level}
@@ -109,8 +107,11 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
                 {arrow}
               </div>
             )}
-            {toCatalog ? (
-              <span className="grid h-10 place-items-center rounded-lg bg-brand-light text-sm font-semibold">Ver más</span>
+            {buyButton && product.inStock && quantity === 0 ? (
+              <button type="button" onClick={() => add(product.id)} aria-label={`Comprar ${product.name}`} className="press relative z-10 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-brand-dark text-sm font-semibold text-white hover:bg-brand-mid">
+                <ShoppingCart aria-hidden className="size-4" />
+                Comprar
+              </button>
             ) : product.inStock ? (
               <div className={`relative z-10 flex items-center justify-between gap-1 rounded-lg bg-brand-light p-0.5 ${list ? "w-36" : ""}`}>
                 <button type="button" onClick={() => setQuantity(product.id, quantity - 1)} disabled={quantity === 0} aria-label={`Quitar uno de ${product.name} del pedido`} className="press grid size-9 shrink-0 place-items-center rounded-lg bg-white text-secondary disabled:opacity-40">
@@ -131,7 +132,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
   },
 );
 
-export function Price({ struck, value, wholesale, large = false, strong = false }: { struck?: number; value: number; wholesale: boolean; large?: boolean; strong?: boolean }) {
+export function Price({ struck, value, wholesale, large = false, strong = false, matchTitle = false }: { struck?: number; value: number; wholesale: boolean; large?: boolean; strong?: boolean; matchTitle?: boolean }) {
   return (
     <p className="price leading-none">
       {struck !== undefined && (
@@ -140,7 +141,7 @@ export function Price({ struck, value, wholesale, large = false, strong = false 
           {money(struck)}
         </s>
       )}
-      <span className={`inline-block whitespace-nowrap ${large ? "text-3xl" : "text-lg"} ${wholesale ? "text-secondary" : ""} ${strong ? "font-bold!" : ""}`}>
+      <span className={`inline-block whitespace-nowrap ${matchTitle ? `font-card font-semibold tracking-normal leading-snug ${large ? "text-xl" : "text-[15px]"}` : large ? "text-3xl" : "text-lg"} ${wholesale ? "text-secondary" : ""} ${strong ? "font-bold!" : ""}`}>
         {money(value)}
       </span>
     </p>

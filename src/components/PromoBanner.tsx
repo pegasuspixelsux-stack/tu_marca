@@ -13,7 +13,7 @@ const INTERVAL = 6000;
 
 /* Un tono por oferta, alternando azul oscuro y azul medio, con texto blanco.
    La foto es el fondo y el color sube en degradado desde la esquina inferior izquierda, donde va el texto. */
-const shadow = "[text-shadow:0_1px_3px_rgb(0_0_0/0.35)]";
+const shadow = "";
 /* Los mismos cuatro tonos en móvil y escritorio. */
 const tones = [
   "bg-linear-to-tr from-brand-dark/70 from-15% via-brand-dark/35 via-50% to-transparent to-85%",
@@ -66,7 +66,7 @@ export function PromoBanner({ onShop }: { onShop: (category: Category) => void }
   }, [index, paused, held, offers.length]);
 
   return (
-    <div id="ofertas" className="mt-1 max-md:mt-0">
+    <div id="ofertas">
     {/* Móvil: las cuatro primeras ofertas apiladas, con la foto de fondo y el color en degradado. */}
     <div className="sm:hidden">
     <ul
