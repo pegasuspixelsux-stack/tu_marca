@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <Suspense fallback={<main className="min-h-[60dvh] p-6 text-muted">Cargando catálogo…</main>}>
+      <Suspense fallback={<div className="min-h-[60dvh] p-6 text-muted">Cargando catálogo…</div>}>
         <CatalogPage />
       </Suspense>
       <Suspense>

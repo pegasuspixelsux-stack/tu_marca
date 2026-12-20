@@ -115,7 +115,7 @@ export function AdjustOrder({ order }: { order: Order }) {
           <p className="font-semibold">Esperando la confirmación del cliente por WhatsApp</p>
           <p className="text-sm">Hasta que responda CONFIRMO (o autorice desde Mis pedidos) no se confirma ni se cobra. Pedirla es opcional: podés seguir sin ella.</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" onClick={() => authorizeOrder(order.id, "operador")} className="press min-h-11 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white hover:brightness-95">
+            <button type="button" onClick={() => authorizeOrder(order.id, "operador")} className="press min-h-11 rounded-xl bg-[#15803d] px-4 text-sm font-semibold text-white hover:brightness-95">
               Registrar confirmación recibida
             </button>
             <button type="button" onClick={() => skipConfirmation(order.id)} className="press min-h-11 rounded-xl bg-white px-4 text-sm font-semibold text-black">

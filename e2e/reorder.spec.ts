@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("favoritos, último pedido, pedido telefónico e informe", async ({ page, isMobile }) => {
   test.skip(isMobile, "El flujo se prueba en escritorio.");
-  await page.goto("/");
+  await page.goto("/catalogo");
   await page.getByRole("button", { name: "Iniciar sesión", exact: true }).click();
   const modal = page.getByRole("dialog", { name: "Iniciar sesión" });
   await modal.getByRole("button", { name: "Cuenta mayorista", exact: true }).click();

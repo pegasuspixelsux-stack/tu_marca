@@ -5,12 +5,10 @@ test("tarjetas, detalle de producto y compra bloqueada", async ({ page }) => {
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
 
-  await page.goto("/");
-  await expect(page.locator("#catalogo button", { hasText: "Agregar" })).toHaveCount(0);
-  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: "Agregar Banana" }).click();
-  await page.getByRole("button", { name: "Agregar Banana" }).click();
+  await page.goto("/catalogo");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Agregar Banana" }).click();
   await expect(page.getByTestId("cart-count")).toHaveText("3");
-  await expect(page.locator("#catalogo li").first()).toHaveCSS("border-radius", "16px");
+  await expect(page.locator("#catalogo li").first()).toHaveCSS("border-radius", "8px");
 
   await page.getByRole("link", { name: "Ver detalle de Banana" }).click();
   await expect(page).toHaveURL(/\/producto\/banana$/);
@@ -49,10 +47,10 @@ test("tarjetas, detalle de producto y compra bloqueada", async ({ page }) => {
   await expect(page).not.toHaveURL(/banana/);
   if (test.info().project.name === "desktop") {
     await page.setViewportSize({ width: 1920, height: 1000 });
-    await page.goto("/");
+    await page.goto("/catalogo");
     expect((await page.locator("main").boundingBox())!.width).toBe(1440);
     const columns = await page.locator("#catalogo ul").evaluate((ul) => getComputedStyle(ul).gridTemplateColumns.split(" ").length);
-    expect(columns).toBe(5);
+    expect(columns).toBe(6);
     await page.screenshot({ path: "test-results/shots/wide-home.png", caret: "initial" });
   }
   expect(errors).toEqual([]);

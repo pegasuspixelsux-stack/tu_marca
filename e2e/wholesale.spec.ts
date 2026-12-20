@@ -5,8 +5,8 @@ test("acceso mayorista, precios por nivel y panel", async ({ page, isMobile }) =
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
 
-  await page.goto("/");
-  const card = page.locator("#catalogo li").filter({ hasText: "Gaseosa cola" });
+  await page.goto("/catalogo");
+  const card = page.locator("#catalogo li").filter({ hasText: "Gaseosa cola" }).first();
   await expect(card).toContainText("$U 155");
   await expect(card.locator("s")).toHaveCount(0);
   await expect(page.locator("footer").getByRole("button", { name: "Iniciar sesión (Admin)" })).toBeVisible();
@@ -27,11 +27,8 @@ test("acceso mayorista, precios por nivel y panel", async ({ page, isMobile }) =
   await expect(page.getByText("Modo Mayorista Activo: Kiosco La Prueba (Nivel 3 - Oro)")).toBeVisible();
 
   // Nivel 3: Bebidas 15% -> 155 * 0.85 = 132, en las tres vistas.
-  for (const view of ["Vista de lista", "Vista grande", "Vista en cuadrícula"]) {
-    await page.getByRole("button", { name: view }).click();
-    await expect(card.locator("s")).toContainText("$U 155");
-    await expect(card).toContainText("$U 132");
-  }
+  await expect(card.locator("s")).toContainText("$U 155");
+  await expect(card).toContainText("$U 132");
   const add = page.getByRole("button", { name: "Agregar Gaseosa cola" });
   for (let i = 0; i < 4; i++) await add.click();
   await expect(page.getByRole("complementary", { name: "Resumen del carrito" })).toContainText("$U 528");
@@ -54,7 +51,7 @@ test("acceso mayorista, precios por nivel y panel", async ({ page, isMobile }) =
   await page.getByRole("button", { name: "Editar Gaseosa cola" }).click();
   await page.getByLabel("Precio fijo nivel 3").fill("111");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await page.goto("/");
+  await page.goto("/catalogo");
   await expect(card).toContainText("$U 111");
 
   await page.goto("/dashboard?tab=wholesale");
@@ -65,7 +62,7 @@ test("acceso mayorista, precios por nivel y panel", async ({ page, isMobile }) =
   await page.getByLabel("Nivel de Kiosco La Prueba").selectOption("5");
   await page.goto("/dashboard?tab=tiers");
   await page.getByLabel("Descuento de Bebidas en nivel 5").fill("50");
-  await page.goto("/");
+  await page.goto("/catalogo");
   await expect(card).toContainText("$U 78");
 
   await page.goto("/dashboard?tab=wholesale");
@@ -82,7 +79,7 @@ test("acceso mayorista, precios por nivel y panel", async ({ page, isMobile }) =
 
   // Suspender la cuenta quita los precios preferenciales.
   await page.getByRole("switch", { name: "Estado de Kiosco La Prueba" }).click();
-  await page.goto("/");
+  await page.goto("/catalogo");
   await expect(card).toContainText("$U 155");
   await expect(card.locator("s")).toHaveCount(0);
   expect(errors).toEqual([]);

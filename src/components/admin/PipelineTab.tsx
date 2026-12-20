@@ -13,8 +13,8 @@ import { TabHeader } from "@/components/admin/ui";
 const stages: { status: OrderStatus; title: string; accent: string; next?: { status: OrderStatus; action: string; button: string } }[] = [
   { status: "Pendiente", title: "Recibidos", accent: "border-t-[#dc2626]", next: { status: "Preparando", action: "Confirmar", button: "bg-[#facc15] text-black" } },
   { status: "Preparando", title: "Confirmados", accent: "border-t-[#eab308]", next: { status: "En Camino", action: "Enviar", button: "bg-[#f59e0b] text-black" } },
-  { status: "En Camino", title: "En camino", accent: "border-t-[#d97706]", next: { status: "Entregado", action: "Marcar entregado", button: "bg-[#16a34a] text-white" } },
-  { status: "Entregado", title: "Completados", accent: "border-t-[#16a34a]" },
+  { status: "En Camino", title: "En camino", accent: "border-t-[#d97706]", next: { status: "Entregado", action: "Marcar entregado", button: "bg-[#15803d] text-white" } },
+  { status: "Entregado", title: "Completados", accent: "border-t-[#15803d]" },
 ];
 
 const COMPLETED_SHOWN = 8;

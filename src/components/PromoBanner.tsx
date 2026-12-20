@@ -122,6 +122,7 @@ export function PromoBanner({ onShop }: { onShop: (category: Category) => void }
           unoptimized={!o.image.startsWith("/")}
           alt=""
           fill
+          preload={i === 0}
           sizes="100vw"
           className={`-z-10 object-cover transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
         />

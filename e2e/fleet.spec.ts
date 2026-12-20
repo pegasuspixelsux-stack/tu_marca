@@ -8,7 +8,7 @@ test("reparto, niveles de precios y reportes en páginas propias", async ({ page
   await page.getByRole("button", { name: "Entrar como Admin" }).click();
   await page.waitForURL(/dashboard/);
   const nav = page.getByRole("navigation", { name: "Secciones del panel" });
-  await expect(nav.getByRole("link")).toHaveText(["Pedidos", "Seguimiento", "Reparto", "Productos", "Usuarios", "Mayoristas", "Precios", "Reportes", "Ofertas", "Ver Tienda", "Configuración"]);
+  await expect(nav.getByRole("link")).toHaveText(["Pedidos", "Seguimiento", "Reparto", "Productos", "Usuarios", "Mayoristas", "Precios", "Reportes", "Ofertas", "Ver Tienda", "Configuración", "Guía de marca"]);
 
   // Niveles de precios ya no está dentro de Mayoristas.
   await nav.getByRole("link", { name: "Mayoristas" }).click();

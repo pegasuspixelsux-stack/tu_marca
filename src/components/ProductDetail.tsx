@@ -20,15 +20,15 @@ import { ProductThumb } from "@/components/ProductThumb";
 
 type HistoryEntries = { currentEntry: { index: number }; entries: () => { index: number; url: string | null }[] };
 
-/** Si venimos del inicio, volver por el historial conserva el desplazamiento y los filtros. */
+/** Si venimos del catálogo, volver por el historial conserva el desplazamiento y los filtros. */
 function backToCatalog(event: React.MouseEvent) {
   const nav = (window as unknown as { navigation?: HistoryEntries }).navigation;
   if (!nav) return;
   const here = nav.currentEntry.index;
-  const home = nav.entries().slice(0, here).reverse().find((e) => e.url && new URL(e.url).pathname === "/");
-  if (!home) return;
+  const catalog = nav.entries().slice(0, here).reverse().find((e) => e.url && new URL(e.url).pathname === "/catalogo");
+  if (!catalog) return;
   event.preventDefault();
-  window.history.go(home.index - here);
+  window.history.go(catalog.index - here);
 }
 
 export function ProductDetail() {
@@ -82,7 +82,7 @@ function Detail({ product }: { product: Product }) {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-4">
-      <Link href="/" onClick={backToCatalog} className="inline-flex min-h-11 items-center gap-2 text-secondary">
+      <Link href="/catalogo" onClick={backToCatalog} className="inline-flex min-h-11 items-center gap-2 text-secondary">
         <ArrowLeft aria-hidden className="size-5" /> Volver al catálogo
       </Link>
       <div className="grid gap-5 md:grid-cols-2">

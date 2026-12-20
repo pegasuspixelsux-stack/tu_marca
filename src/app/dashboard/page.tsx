@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Panel Admin", robots: { index: false
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<main className="min-h-[60dvh] p-6 text-muted">Cargando panel…</main>}>
+    <Suspense fallback={<div className="min-h-[60dvh] p-6 text-muted">Cargando panel…</div>}>
       <Dashboard />
     </Suspense>
   );

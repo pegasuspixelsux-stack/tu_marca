@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { House, LayoutGrid, ReceiptText, Search, UserRound } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
+import { useHydrated } from "@/lib/persisted";
 import { searchModal } from "@/lib/searchQuery";
 
 const tab = "press flex h-16 rounded-xl flex-col items-center justify-center gap-1 text-[0.72rem]";
@@ -14,7 +15,11 @@ export function BottomNav() {
   const pathname = usePathname();
   const { session } = useAuth();
   const { openLogin } = useUI();
-  const admin = isStaff(session?.role);
+  // Hasta hidratar este componente se muestra la versión de visitante: el HTML del servidor no conoce la sesión guardada.
+  // Se usa el propio useHydrated y no el `ready` del contexto: este bloque se hidrata tarde (dentro de un Suspense) y para
+  // entonces el contexto ya dice "listo", lo que daría un HTML distinto al del servidor.
+  const hydrated = useHydrated();
+  const admin = hydrated && isStaff(session?.role);
   const tone = (active: boolean) => `${tab} relative ${active ? "text-secondary" : "text-muted"} ${active ? "after:absolute after:top-0 after:h-1 after:w-8 after:rounded-b-full after:bg-primary [&_svg]:text-primary" : ""}`;
   const current = (active: boolean) => (active ? ("page" as const) : undefined);
 

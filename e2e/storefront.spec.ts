@@ -50,46 +50,54 @@ test("navegación, búsqueda, categorías y vistas", async ({ page, isMobile }) 
     await expect(drawer.getByRole("button", { name: "Iniciar Sesión" })).toBeVisible();
     await drawer.getByRole("link", { name: "Contacto" }).click();
     await expect(drawer).toBeHidden();
-    await expect(page.getByRole("heading", { name: "Contacto", exact: true })).toBeInViewport();
+    // En el móvil el enlace abre la sección plegable de Contacto y la deja a la vista.
+    await expect(page.getByRole("button", { name: "Contacto", exact: true })).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("form", { name: "Formulario de contacto" })).toBeInViewport();
     await quickNav(page).getByRole("button", { name: "Buscar" }).click();
     await expect(page.getByRole("searchbox", { name: /Buscar productos/ })).toBeFocused();
   } else {
-    await expect(menu).toBeHidden();
+    await expect(menu).toBeVisible();
     await expect(quickNav(page)).toBeHidden();
   }
 
+  // El catálogo completo tiene su propia página; la portada solo muestra carruseles.
+  await page.goto("/catalogo");
+  await noOverflow(page);
   const catalog = page.locator("#catalogo");
   const cards = catalog.getByRole("listitem");
   await expect(cards).toHaveCount(24);
   const search = page.getByRole("searchbox", { name: /Buscar productos/ });
+  // En el móvil el buscador está en una ventana que se abre desde "Buscar".
+  if (isMobile && !(await search.isVisible())) await quickNav(page).getByRole("button", { name: "Buscar" }).click();
   await search.fill("lacteos");
   await expect(cards).toHaveCount(4);
   await search.fill("zzz");
   await expect(catalog.getByText("No encontramos")).toBeVisible();
   await page.getByRole("button", { name: "Borrar búsqueda" }).click();
   await expect(cards).toHaveCount(24);
+  if (isMobile) await page.keyboard.press("Escape");
 
   for (const [name, count] of [["Panadería", 3], ["Bebidas", 4], ["Carnicería", 3], ["Almacén", 4], ["Frutas y Verduras", 6], ["Todos", 24]] as const) {
-    await page.getByRole("group", { name: "Categorías" }).getByRole("button", { name }).click();
+    await page.getByRole("navigation", { name: "Categorías" }).getByRole("button", { name }).click();
     await expect(cards).toHaveCount(count);
   }
 
   const columns = () => catalog.locator("ul").evaluate((ul) => getComputedStyle(ul).gridTemplateColumns.split(" ").length);
-  expect(await columns()).toBe(isMobile ? 2 : 5);
-  for (const [label, view, count] of [["Vista de lista", "list", isMobile ? 1 : 2], ["Vista grande", "large", 1], ["Vista en cuadrícula", "grid", isMobile ? 2 : 5]] as const) {
-    await page.getByRole("button", { name: label }).click();
-    await expect(catalog.locator("ul")).toHaveAttribute("data-view", view);
-    expect(await columns()).toBe(count);
-    await page.waitForTimeout(600);
-    await catalog.evaluate((el) => el.scrollIntoView());
-    await shot(page, `view-${view}`);
-    await noOverflow(page);
-  }
+  expect(await columns()).toBe(isMobile ? 2 : 6);
+  await catalog.evaluate((el) => el.scrollIntoView());
+  await shot(page, "catalog");
+  await noOverflow(page);
 });
 
-test("acordeones y formulario de contacto", async ({ page }) => {
+test("acordeones y formulario de contacto", async ({ page, isMobile }) => {
   await page.goto("/");
-  const toggles = page.locator("main button[aria-expanded]");
+  if (isMobile) {
+    // En el móvil Nosotros, Preguntas y Contacto son secciones plegables que empiezan cerradas.
+    for (const name of ["Sobre Nosotros", "Preguntas frecuentes", "Contacto"]) {
+      await page.getByRole("button", { name, exact: true }).click();
+    }
+  }
+  const toggles = page.locator("main button[aria-expanded]:visible:not(h2 button)");
   await expect(toggles).toHaveCount(8);
   for (const toggle of await toggles.all()) {
     const panel = page.locator(`[id="${await toggle.getAttribute("aria-controls")}"]`);
@@ -115,7 +123,7 @@ test("acordeones y formulario de contacto", async ({ page }) => {
 });
 
 test("carrito, pedido y gestión del panel", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto("/catalogo");
   const bar = page.getByRole("complementary", { name: "Resumen del carrito" });
   await expect(bar).toBeHidden();
   await page.getByRole("button", { name: "Agregar Asado de tira" }).click();
@@ -176,7 +184,9 @@ test("carrito, pedido y gestión del panel", async ({ page, isMobile }) => {
   await expect(edit).toBeHidden();
   await page.getByRole("switch", { name: "Stock de Banana" }).click();
 
+  if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
   await page.getByRole("link", { name: "Ver Tienda" }).click();
+  await page.goto("/catalogo");
   await expect(page.locator("#catalogo").getByRole("listitem").filter({ hasText: "Miel de prueba" })).toContainText("$U 275");
   await expect(page.getByRole("button", { name: "Agregar Banana" })).toHaveCount(0);
 
@@ -190,7 +200,8 @@ test("carrito, pedido y gestión del panel", async ({ page, isMobile }) => {
   const user = page.getByRole("dialog", { name: "Agregar usuario" });
   await user.getByLabel("Nombre").fill("Nueva Persona");
   await user.getByLabel("Teléfono").fill("099 777 777");
-  await user.getByLabel("PIN de 4 dígitos").fill("4321");
+  await user.getByLabel("Rol").selectOption("Operador");
+  await user.getByLabel("Email").fill("nueva.persona@demo.example");
   await user.getByRole("button", { name: "Guardar usuario" }).click();
   await expect(page.getByText("Nueva Persona")).toBeVisible();
   await page.getByRole("switch", { name: "Estado de Nueva Persona" }).click();
@@ -202,7 +213,7 @@ test("carrito, pedido y gestión del panel", async ({ page, isMobile }) => {
   await page.goto("/dashboard?tab=orders");
   const row = page.getByTestId("order-SD-1004");
   await expect(row).toContainText("Comprador Prueba");
-  await row.getByRole("combobox").selectOption("Preparando");
+  await row.getByRole("group", { name: "Estado del pedido SD-1004" }).getByRole("button", { name: "Preparando" }).click();
   await expect(page.getByText("Pedidos Pendientes").locator("../..")).toContainText("1");
   await row.getByRole("button", { name: "Ver detalle" }).click();
   const detail = page.getByRole("dialog", { name: "Pedido SD-1004" });
@@ -219,7 +230,7 @@ test("login: una sola ventana con invitado, mayorista y administración oculta",
   await expect(page).toHaveURL(/\/$/);
   const login = page.getByRole("dialog", { name: "Iniciar sesión" });
   await expect(login).toBeVisible();
-  await expect(page.locator("#catalogo")).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Destacados" })).toBeAttached();
   await expect(login.getByRole("tab", { name: "Administración" })).toHaveAttribute("aria-selected", "true");
   await expect(login.getByTestId("login-showcase")).toHaveCount(0);
   await expect(login).toContainText("Merkado v3.0");
@@ -297,6 +308,6 @@ test("configuración: cambiar la imagen de fondo guardada", async ({ page }) => 
   await save.click();
   await expect(status).toContainText("guardados");
   await page.goto("/dashboard?tab=settings");
-  await page.getByRole("button", { name: "Restaurar por defecto" }).click();
+  await page.getByRole("button", { name: "Restaurar por defecto" }).last().click();
   await expect(preview).toHaveCSS("background-image", /gondola/);
 });

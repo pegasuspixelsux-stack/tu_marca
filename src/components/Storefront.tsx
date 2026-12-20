@@ -86,8 +86,8 @@ export function Storefront() {
         </section>
         {/* En móvil son franjas que se abren; en escritorio van sobre fondo blanco; solo el pie lleva el color de la configuración. */}
         <div className="max-md:contents md:mt-28 md:bg-white md:pt-20 lg:pt-28 md:text-black md:shadow-[0_0_0_100vmax_white] md:[clip-path:inset(0_-100vmax)]">
-        <MobileCollapse title="Sobre Nosotros" className="max-md:mt-10"><About /></MobileCollapse>
-        <MobileCollapse title="Preguntas frecuentes">
+        <MobileCollapse title="Sobre Nosotros" anchor="nosotros" className="max-md:mt-10"><About /></MobileCollapse>
+        <MobileCollapse title="Preguntas frecuentes" anchor="preguntas">
         <section id="preguntas" aria-labelledby="preguntas-titulo" className="max-md:mt-2 md:mt-20 lg:mt-28 md:mx-auto md:grid md:max-w-[1200px] md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-start md:gap-12">
           <div className="mb-4 md:sticky md:top-[209px]">
             <h2 id="preguntas-titulo" className="font-bold uppercase tracking-tight text-xl md:text-2xl max-md:hidden">Preguntas frecuentes</h2>
@@ -98,7 +98,7 @@ export function Storefront() {
           <Accordion entries={[...policies, ...faqs]} />
         </section>
         </MobileCollapse>
-        <MobileCollapse title="Contacto"><Contact /></MobileCollapse>
+        <MobileCollapse title="Contacto" anchor="contacto"><Contact /></MobileCollapse>
         </div>
       </main>
       </div>

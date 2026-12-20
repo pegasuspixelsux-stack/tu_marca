@@ -94,7 +94,7 @@ function PaymentRow({ order }: { order: Order }) {
       {/* El cobro se procesa sobre el total final, ya ajustado por el operador. */}
       {awaitingAuthorization(order) && <p className="text-sm text-muted">El pago se procesa cuando el cliente autorice el ajuste.</p>}
       {!awaitingAuthorization(order) && (!order.paid || gap !== 0) && order.status !== "Cancelado" && (
-        <button type="button" onClick={() => processPayment(order.id)} className="press min-h-11 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white hover:brightness-95">
+        <button type="button" onClick={() => processPayment(order.id)} className="press min-h-11 rounded-xl bg-[#15803d] px-4 text-sm font-semibold text-white hover:brightness-95">
           {order.paid ? `Procesar diferencia (${money(Math.abs(gap))})` : `Procesar pago (${money(total)})`}
         </button>
       )}

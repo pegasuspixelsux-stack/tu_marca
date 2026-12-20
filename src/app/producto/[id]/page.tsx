@@ -42,7 +42,7 @@ function DynamicMarker() {
 export default function ProductPage() {
   return (
     <>
-      <Suspense fallback={<main className="min-h-[60dvh] p-6 text-muted">Cargando producto…</main>}>
+      <Suspense fallback={<div className="min-h-[60dvh] p-6 text-muted">Cargando producto…</div>}>
         <ProductDetail />
       </Suspense>
       {/* Mismo pie que el inicio, separado del contenido. */}

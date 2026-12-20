@@ -47,7 +47,7 @@ export function MyOrders() {
                   <p className="font-semibold">La tienda te pide confirmar tu pedido</p>
                   <p className="text-sm">{o.adjusted ? "Algunos productos por peso cambiaron. " : ""}Autorizá el total para que lo preparemos.</p>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => authorizeOrder(o.id, "cliente")} className="press min-h-11 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white hover:brightness-95">Autorizar pedido</button>
+                    <button type="button" onClick={() => authorizeOrder(o.id, "cliente")} className="press min-h-11 rounded-xl bg-[#15803d] px-4 text-sm font-semibold text-white hover:brightness-95">Autorizar pedido</button>
                     <a href={confirmUrl(o)} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-black">Confirmar por WhatsApp</a>
                   </div>
                 </div>
